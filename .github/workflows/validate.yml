@@ -1,0 +1,115 @@
+name: Validate
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+
+concurrency:
+  group: validate-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    name: Contract, core tests, and WinUI build
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - name: Check out ARSS for Windows
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check out immutable ARSS Contract
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: vlcekapps/arss-contract
+          ref: v1.0.1
+          fetch-depth: 0
+          path: _contract
+
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@c2fa09f4bde5ebb9d1777cf28262a3eb3db3ced7 # v5.2.0
+        with:
+          dotnet-version: 10.0.303
+
+      - name: Set up Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: "3.13.7"
+
+      - name: Verify clean-checkout build matrix
+        shell: pwsh
+        run: ./scripts/verify-build-matrix.ps1
+
+      - name: Verify exact contract snapshot and lock
+        run: python scripts/sync-contract.py --source _contract --check
+
+      - name: Validate source contract
+        run: python _contract/tools/validate.py --root _contract
+
+      - name: Restore
+        run: dotnet restore ARSS.slnx --locked-mode
+
+      - name: Run offline core tests
+        run: dotnet test ARSS.Core.Tests/ARSS.Core.Tests.csproj -c Debug --no-restore
+
+      - name: Build WinUI application
+        run: dotnet build ARSS.csproj -c Debug -p:Platform=x64 --no-restore
+
+  release:
+    name: Release publish (${{ matrix.platform }})
+    needs: windows
+    runs-on: windows-2025
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: x86
+            rid: win-x86
+          - platform: x64
+            rid: win-x64
+          - platform: ARM64
+            rid: win-arm64
+    steps:
+      - name: Check out ARSS for Windows
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up exact .NET 10 SDK
+        uses: actions/setup-dotnet@c2fa09f4bde5ebb9d1777cf28262a3eb3db3ced7 # v5.2.0
+        with:
+          dotnet-version: 10.0.303
+
+      - name: Verify clean-checkout publish properties
+        shell: pwsh
+        run: >-
+          ./scripts/verify-build-matrix.ps1
+          -Platform "${{ matrix.platform }}"
+          -ExpectedRuntimeIdentifier "${{ matrix.rid }}"
+
+      - name: Restore locked Release graph
+        run: >-
+          dotnet restore ARSS.csproj --locked-mode
+          -p:Configuration=Release
+          -p:Platform=${{ matrix.platform }}
+          -p:AppRuntimeIdentifier=${{ matrix.rid }}
+          -p:AppSelfContained=true
+
+      - name: Publish Release application
+        run: >-
+          dotnet publish ARSS.csproj -c Release
+          -p:Platform=${{ matrix.platform }}
+          -p:AppRuntimeIdentifier=${{ matrix.rid }}
+          -p:AppSelfContained=true
+          --no-restore
+
+      - name: Verify Release privacy and PE architecture
+        shell: pwsh
+        run: >-
+          ./scripts/verify-publish-output.ps1
+          -PublishDirectory "bin/${{ matrix.platform }}/Release/net10.0-windows10.0.26100.0/${{ matrix.rid }}/publish"
+          -ExpectedPlatform "${{ matrix.platform }}"

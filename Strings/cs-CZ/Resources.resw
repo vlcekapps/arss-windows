@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true"><xsd:complexType><xsd:choice maxOccurs="unbounded"><xsd:element name="data"><xsd:complexType><xsd:sequence><xsd:element name="value" type="xsd:string" minOccurs="0" /></xsd:sequence><xsd:attribute name="name" use="required" type="xsd:string" /><xsd:attribute name="type" type="xsd:string" /><xsd:attribute name="mimetype" type="xsd:string" /><xsd:attribute ref="xml:space" /></xsd:complexType></xsd:element></xsd:choice></xsd:complexType></xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="AppDisplayName" xml:space="preserve"><value>ARSS</value></data>
+  <data name="NavRss.Content" xml:space="preserve"><value>RSS</value></data>
+  <data name="NavRss.AutomationProperties.Name" xml:space="preserve"><value>RSS kanály</value></data>
+  <data name="NavPodcasts.Content" xml:space="preserve"><value>Podcasty</value></data>
+  <data name="NavPodcasts.AutomationProperties.Name" xml:space="preserve"><value>Podcasty</value></data>
+  <data name="NavGuide.Content" xml:space="preserve"><value>TV program</value></data>
+  <data name="NavGuide.AutomationProperties.Name" xml:space="preserve"><value>Televizní a rozhlasový program</value></data>
+  <data name="NavAbout.Content" xml:space="preserve"><value>O aplikaci</value></data>
+  <data name="NavAbout.AutomationProperties.Name" xml:space="preserve"><value>O aplikaci ARSS</value></data>
+  <data name="NavView.PaneTitle" xml:space="preserve"><value>Sekce ARSS</value></data>
+  <data name="RssPageTitle.Text" xml:space="preserve"><value>RSS kanály</value></data>
+  <data name="RssSubscriptionsHeader.Text" xml:space="preserve"><value>Kanály</value></data>
+  <data name="RssArticlesHeader.Text" xml:space="preserve"><value>Články</value></data>
+  <data name="RssSubscriptionList.AutomationProperties.Name" xml:space="preserve"><value>RSS kanály</value></data>
+  <data name="RssArticleList.AutomationProperties.Name" xml:space="preserve"><value>Články ve vybraném RSS kanálu</value></data>
+  <data name="AddRssButton.Content" xml:space="preserve"><value>Přidat kanál</value></data>
+  <data name="RemoveRssButton.Content" xml:space="preserve"><value>Odstranit</value></data>
+  <data name="RefreshRssButton.Content" xml:space="preserve"><value>Obnovit</value></data>
+  <data name="RssBackButton.Content" xml:space="preserve"><value>Zpět na kanály</value></data>
+  <data name="PodcastPageTitle.Text" xml:space="preserve"><value>Podcasty</value></data>
+  <data name="PodcastSubscriptionsHeader.Text" xml:space="preserve"><value>Podcasty</value></data>
+  <data name="PodcastEpisodesHeader.Text" xml:space="preserve"><value>Epizody</value></data>
+  <data name="PodcastSubscriptionList.AutomationProperties.Name" xml:space="preserve"><value>Odebírané podcasty</value></data>
+  <data name="PodcastEpisodeList.AutomationProperties.Name" xml:space="preserve"><value>Epizody ve vybraném podcastu</value></data>
+  <data name="AddPodcastButton.Content" xml:space="preserve"><value>Přidat podcast</value></data>
+  <data name="RemovePodcastButton.Content" xml:space="preserve"><value>Odstranit</value></data>
+  <data name="RefreshPodcastButton.Content" xml:space="preserve"><value>Obnovit</value></data>
+  <data name="PodcastBackButton.Content" xml:space="preserve"><value>Zpět na podcasty</value></data>
+  <data name="PodcastPlayer.AutomationProperties.Name" xml:space="preserve"><value>Přehrávač podcastů</value></data>
+  <data name="GuidePageTitle.Text" xml:space="preserve"><value>Televizní a rozhlasový program</value></data>
+  <data name="MediumLabel.Text" xml:space="preserve"><value>Médium</value></data>
+  <data name="MediumCombo.AutomationProperties.Name" xml:space="preserve"><value>Vyberte televizi nebo rádio</value></data>
+  <data name="TelevisionItem.Content" xml:space="preserve"><value>Televize</value></data>
+  <data name="RadioItem.Content" xml:space="preserve"><value>Rádio</value></data>
+  <data name="StationLabel.Text" xml:space="preserve"><value>Stanice</value></data>
+  <data name="StationCombo.AutomationProperties.Name" xml:space="preserve"><value>Vyberte stanici</value></data>
+  <data name="DateLabel.Text" xml:space="preserve"><value>Datum</value></data>
+  <data name="GuideDatePicker.AutomationProperties.Name" xml:space="preserve"><value>Datum programu</value></data>
+  <data name="ShowGuideButton.Content" xml:space="preserve"><value>Zobrazit program</value></data>
+  <data name="RefreshStationsButton.Content" xml:space="preserve"><value>Obnovit stanice</value></data>
+  <data name="GuideResultsHeader.Text" xml:space="preserve"><value>Program</value></data>
+  <data name="GuideProgramList.AutomationProperties.Name" xml:space="preserve"><value>Pořady pro vybranou stanici a datum</value></data>
+  <data name="SettingsPageTitle.Text" xml:space="preserve"><value>Nastavení</value></data>
+  <data name="CommonSettingsHeader.Text" xml:space="preserve"><value>Společná nastavení</value></data>
+  <data name="LanguageInfo.Text" xml:space="preserve"><value>ARSS se řídí jazykem zobrazení Windows. K dispozici je čeština a angličtina.</value></data>
+  <data name="RssSettingsHeader.Text" xml:space="preserve"><value>RSS</value></data>
+  <data name="RssSettingsInfo.Text" xml:space="preserve"><value>Kanály spravujte přímo na stránce RSS. Články se vždy otevírají ve výchozím webovém prohlížeči.</value></data>
+  <data name="PodcastSettingsHeader.Text" xml:space="preserve"><value>Podcasty</value></data>
+  <data name="PodcastSettingsInfo.Text" xml:space="preserve"><value>Odběry spravujte na stránce Podcasty. Epizody se přehrávají ve vestavěném přístupném přehrávači.</value></data>
+  <data name="AboutSettingsHeader.Text" xml:space="preserve"><value>O aplikaci</value></data>
+  <data name="AboutPageTitle.Text" xml:space="preserve"><value>O aplikaci ARSS</value></data>
+  <data name="AboutDescription.Text" xml:space="preserve"><value>ARSS je přístupná čtečka RSS, podcastů a televizního i rozhlasového programu.</value></data>
+  <data name="CoffeeButton.Content" xml:space="preserve"><value>Poděkovat autorovi – koupit kávu</value></data>
+  <data name="LicenseInfo.Text" xml:space="preserve"><value>ARSS je svobodný software pod licencí MIT. Data programu zůstávají majetkem poskytovatelů.</value></data>
+  <data name="AddRssDialogTitle" xml:space="preserve"><value>Přidat RSS kanál</value></data>
+  <data name="AddPodcastDialogTitle" xml:space="preserve"><value>Přidat podcast</value></data>
+  <data name="FeedTitleLabel" xml:space="preserve"><value>Název</value></data>
+  <data name="FeedUrlLabel" xml:space="preserve"><value>Adresa feedu</value></data>
+  <data name="Add" xml:space="preserve"><value>Přidat</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Zrušit</value></data>
+  <data name="InvalidFeed" xml:space="preserve"><value>Zadejte název a úplnou HTTP nebo HTTPS adresu feedu.</value></data>
+  <data name="LoadingFeed" xml:space="preserve"><value>Načítám {0}…</value></data>
+  <data name="LoadedItems" xml:space="preserve"><value>Načteno {0} položek z {1}.</value></data>
+  <data name="FeedLoadFailed" xml:space="preserve"><value>Feed se nepodařilo načíst: {0}</value></data>
+  <data name="NoSelection" xml:space="preserve"><value>Nejprve vyberte odběr.</value></data>
+  <data name="SubscriptionRemoved" xml:space="preserve"><value>Odběr byl odstraněn.</value></data>
+  <data name="OpeningBrowser" xml:space="preserve"><value>Článek otevírám ve výchozím prohlížeči.</value></data>
+  <data name="NoPlayableMedia" xml:space="preserve"><value>Tato epizoda nemá podporovanou zvukovou přílohu.</value></data>
+  <data name="PlayingEpisode" xml:space="preserve"><value>Přehrávám {0}.</value></data>
+  <data name="LoadingGuide" xml:space="preserve"><value>Načítám program stanice {0}…</value></data>
+  <data name="LoadedPrograms" xml:space="preserve"><value>Načteno {0} pořadů stanice {1}.</value></data>
+  <data name="GuideLoadFailed" xml:space="preserve"><value>Program se nepodařilo načíst: {0}</value></data>
+  <data name="StationsRefreshed" xml:space="preserve"><value>Seznam stanic byl obnoven. K dispozici je {0} stanic.</value></data>
+  <data name="AudioDescriptionShort" xml:space="preserve"><value>AD</value></data>
+  <data name="NoDescription" xml:space="preserve"><value>Bez popisu</value></data>
+  <data name="ContractVersion" xml:space="preserve"><value>ARSS Contract {0}</value></data>
+  <data name="ApplicationVersion" xml:space="preserve"><value>Verze aplikace {0}</value></data>
+</root>

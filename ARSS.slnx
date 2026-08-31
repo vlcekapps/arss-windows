@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="ARSS.Core.Tests/ARSS.Core.Tests.csproj" />
+  <Project Path="ARSS.Core/ARSS.Core.csproj" />
+  <Project Path="ARSS.csproj" />
+</Solution>

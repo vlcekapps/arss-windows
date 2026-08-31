@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "ARSS (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "ARSS (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true"><xsd:complexType><xsd:choice maxOccurs="unbounded"><xsd:element name="data"><xsd:complexType><xsd:sequence><xsd:element name="value" type="xsd:string" minOccurs="0" /></xsd:sequence><xsd:attribute name="name" use="required" type="xsd:string" /><xsd:attribute name="type" type="xsd:string" /><xsd:attribute name="mimetype" type="xsd:string" /><xsd:attribute ref="xml:space" /></xsd:complexType></xsd:element></xsd:choice></xsd:complexType></xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="AppDisplayName" xml:space="preserve"><value>ARSS</value></data>
+  <data name="NavRss.Content" xml:space="preserve"><value>RSS</value></data>
+  <data name="NavRss.AutomationProperties.Name" xml:space="preserve"><value>RSS channels</value></data>
+  <data name="NavPodcasts.Content" xml:space="preserve"><value>Podcasts</value></data>
+  <data name="NavPodcasts.AutomationProperties.Name" xml:space="preserve"><value>Podcasts</value></data>
+  <data name="NavGuide.Content" xml:space="preserve"><value>TV guide</value></data>
+  <data name="NavGuide.AutomationProperties.Name" xml:space="preserve"><value>Television and radio guide</value></data>
+  <data name="NavAbout.Content" xml:space="preserve"><value>About</value></data>
+  <data name="NavAbout.AutomationProperties.Name" xml:space="preserve"><value>About ARSS</value></data>
+  <data name="NavView.PaneTitle" xml:space="preserve"><value>ARSS sections</value></data>
+  <data name="RssPageTitle.Text" xml:space="preserve"><value>RSS channels</value></data>
+  <data name="RssSubscriptionsHeader.Text" xml:space="preserve"><value>Channels</value></data>
+  <data name="RssArticlesHeader.Text" xml:space="preserve"><value>Articles</value></data>
+  <data name="RssSubscriptionList.AutomationProperties.Name" xml:space="preserve"><value>RSS channels</value></data>
+  <data name="RssArticleList.AutomationProperties.Name" xml:space="preserve"><value>Articles in the selected RSS channel</value></data>
+  <data name="AddRssButton.Content" xml:space="preserve"><value>Add channel</value></data>
+  <data name="RemoveRssButton.Content" xml:space="preserve"><value>Remove</value></data>
+  <data name="RefreshRssButton.Content" xml:space="preserve"><value>Refresh</value></data>
+  <data name="RssBackButton.Content" xml:space="preserve"><value>Back to channels</value></data>
+  <data name="PodcastPageTitle.Text" xml:space="preserve"><value>Podcasts</value></data>
+  <data name="PodcastSubscriptionsHeader.Text" xml:space="preserve"><value>Podcasts</value></data>
+  <data name="PodcastEpisodesHeader.Text" xml:space="preserve"><value>Episodes</value></data>
+  <data name="PodcastSubscriptionList.AutomationProperties.Name" xml:space="preserve"><value>Podcast subscriptions</value></data>
+  <data name="PodcastEpisodeList.AutomationProperties.Name" xml:space="preserve"><value>Episodes in the selected podcast</value></data>
+  <data name="AddPodcastButton.Content" xml:space="preserve"><value>Add podcast</value></data>
+  <data name="RemovePodcastButton.Content" xml:space="preserve"><value>Remove</value></data>
+  <data name="RefreshPodcastButton.Content" xml:space="preserve"><value>Refresh</value></data>
+  <data name="PodcastBackButton.Content" xml:space="preserve"><value>Back to podcasts</value></data>
+  <data name="PodcastPlayer.AutomationProperties.Name" xml:space="preserve"><value>Podcast player</value></data>
+  <data name="GuidePageTitle.Text" xml:space="preserve"><value>Television and radio guide</value></data>
+  <data name="MediumLabel.Text" xml:space="preserve"><value>Medium</value></data>
+  <data name="MediumCombo.AutomationProperties.Name" xml:space="preserve"><value>Choose television or radio</value></data>
+  <data name="TelevisionItem.Content" xml:space="preserve"><value>Television</value></data>
+  <data name="RadioItem.Content" xml:space="preserve"><value>Radio</value></data>
+  <data name="StationLabel.Text" xml:space="preserve"><value>Station</value></data>
+  <data name="StationCombo.AutomationProperties.Name" xml:space="preserve"><value>Choose a station</value></data>
+  <data name="DateLabel.Text" xml:space="preserve"><value>Date</value></data>
+  <data name="GuideDatePicker.AutomationProperties.Name" xml:space="preserve"><value>Programme date</value></data>
+  <data name="ShowGuideButton.Content" xml:space="preserve"><value>Show programme</value></data>
+  <data name="RefreshStationsButton.Content" xml:space="preserve"><value>Refresh stations</value></data>
+  <data name="GuideResultsHeader.Text" xml:space="preserve"><value>Programme</value></data>
+  <data name="GuideProgramList.AutomationProperties.Name" xml:space="preserve"><value>Programmes for the selected station and date</value></data>
+  <data name="SettingsPageTitle.Text" xml:space="preserve"><value>Settings</value></data>
+  <data name="CommonSettingsHeader.Text" xml:space="preserve"><value>Common settings</value></data>
+  <data name="LanguageInfo.Text" xml:space="preserve"><value>ARSS follows the Windows display language. Czech and English are available.</value></data>
+  <data name="RssSettingsHeader.Text" xml:space="preserve"><value>RSS</value></data>
+  <data name="RssSettingsInfo.Text" xml:space="preserve"><value>Manage channels directly on the RSS page. Articles always open in your default web browser.</value></data>
+  <data name="PodcastSettingsHeader.Text" xml:space="preserve"><value>Podcasts</value></data>
+  <data name="PodcastSettingsInfo.Text" xml:space="preserve"><value>Manage subscriptions on the Podcasts page. Episodes play in the built-in accessible player.</value></data>
+  <data name="AboutSettingsHeader.Text" xml:space="preserve"><value>About the application</value></data>
+  <data name="AboutPageTitle.Text" xml:space="preserve"><value>About ARSS</value></data>
+  <data name="AboutDescription.Text" xml:space="preserve"><value>ARSS is an accessible feed reader for RSS, podcasts, television and radio schedules.</value></data>
+  <data name="CoffeeButton.Content" xml:space="preserve"><value>Thank the author – buy a coffee</value></data>
+  <data name="LicenseInfo.Text" xml:space="preserve"><value>ARSS is free software under the MIT License. Guide data remains the property of its providers.</value></data>
+  <data name="AddRssDialogTitle" xml:space="preserve"><value>Add RSS channel</value></data>
+  <data name="AddPodcastDialogTitle" xml:space="preserve"><value>Add podcast</value></data>
+  <data name="FeedTitleLabel" xml:space="preserve"><value>Name</value></data>
+  <data name="FeedUrlLabel" xml:space="preserve"><value>Feed URL</value></data>
+  <data name="Add" xml:space="preserve"><value>Add</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="InvalidFeed" xml:space="preserve"><value>Enter a name and an absolute HTTP or HTTPS feed URL.</value></data>
+  <data name="LoadingFeed" xml:space="preserve"><value>Loading {0}…</value></data>
+  <data name="LoadedItems" xml:space="preserve"><value>Loaded {0} items from {1}.</value></data>
+  <data name="FeedLoadFailed" xml:space="preserve"><value>The feed could not be loaded: {0}</value></data>
+  <data name="NoSelection" xml:space="preserve"><value>Select a subscription first.</value></data>
+  <data name="SubscriptionRemoved" xml:space="preserve"><value>Subscription removed.</value></data>
+  <data name="OpeningBrowser" xml:space="preserve"><value>Opening the article in the default browser.</value></data>
+  <data name="NoPlayableMedia" xml:space="preserve"><value>This episode has no supported audio enclosure.</value></data>
+  <data name="PlayingEpisode" xml:space="preserve"><value>Playing {0}.</value></data>
+  <data name="LoadingGuide" xml:space="preserve"><value>Loading programme for {0}…</value></data>
+  <data name="LoadedPrograms" xml:space="preserve"><value>Loaded {0} programmes for {1}.</value></data>
+  <data name="GuideLoadFailed" xml:space="preserve"><value>The programme could not be loaded: {0}</value></data>
+  <data name="StationsRefreshed" xml:space="preserve"><value>Station list refreshed. {0} stations available.</value></data>
+  <data name="AudioDescriptionShort" xml:space="preserve"><value>AD</value></data>
+  <data name="NoDescription" xml:space="preserve"><value>No description</value></data>
+  <data name="ContractVersion" xml:space="preserve"><value>ARSS Contract {0}</value></data>
+  <data name="ApplicationVersion" xml:space="preserve"><value>Application version {0}</value></data>
+</root>
