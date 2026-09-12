@@ -41,8 +41,12 @@ The tool's structured focused_element sometimes reported the parent pane; visual
 focus was therefore checked as well. This is not an automated certification of
 every utterance produced by NVDA or of all screen-reader configurations.
 
-All five existing settings/subscription/checkpoint/notification-target files
-retained their pre-update SHA256 hashes. Existing ordinary checks remain manual,
+Immediately after installation, all five existing settings/subscription/checkpoint/
+notification-target files retained their pre-update SHA256 hashes. During the
+later Settings/UI session the settings file was reserialized with the new voice
+fields at their disabled defaults; its byte hash therefore changed. Ordinary and
+voice intervals were rechecked and remain zero, both background options false.
+No settings restoration or overwrite was performed. Existing ordinary checks remain manual,
 background checks remain off, and voice remains off. The installed disabled
 `--background-voice-check rss` worker exited 0 without creating a window or task.
 NVDA retained its process identity and original startup time throughout verification.
