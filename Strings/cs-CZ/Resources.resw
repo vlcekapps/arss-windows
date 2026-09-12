@@ -291,4 +291,15 @@
   <data name="VoicePreviewCompleted" xml:space="preserve"><value>Hlasová ukázka byla přečtena.</value></data>
   <data name="VoicePreviewStopped" xml:space="preserve"><value>Hlasová ukázka byla zastavena.</value></data>
   <data name="VoiceStopPreview" xml:space="preserve"><value>Zastavit hlasovou ukázku</value></data>
+  <data name="AllFeeds" xml:space="preserve"><value>Vše</value></data>
+  <data name="AggregateLoading" xml:space="preserve"><value>Načítání položek ze všech zdrojů…</value></data>
+  <data name="AggregateLoaded" xml:space="preserve"><value>Načteno {0} položek z {1} z celkem {2} zdrojů.</value></data>
+  <data name="AggregateFailed" xml:space="preserve"><value>Nepodařilo se načíst {0} zdrojů: {1}. Zobrazeny jsou položky z úspěšně načtených zdrojů.</value></data>
+  <data name="AggregateDateUnknown" xml:space="preserve"><value>Datum neuvedeno</value></data>
+  <data name="AggregateSort_date" xml:space="preserve"><value>Podle data, nejnovější první</value></data>
+  <data name="AggregateSort_source" xml:space="preserve"><value>Podle zdroje, abecedně</value></data>
+  <data name="RssAggregateSort.Header" xml:space="preserve"><value>Řazení všech článků RSS</value></data>
+  <data name="RssAggregateSort.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Řazení všech článků RSS</value></data>
+  <data name="PodcastAggregateSort.Header" xml:space="preserve"><value>Řazení všech podcastových epizod</value></data>
+  <data name="PodcastAggregateSort.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Řazení všech podcastových epizod</value></data>
 </root>

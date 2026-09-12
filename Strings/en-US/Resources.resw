@@ -291,4 +291,15 @@
   <data name="VoicePreviewCompleted" xml:space="preserve"><value>Voice preview completed.</value></data>
   <data name="VoicePreviewStopped" xml:space="preserve"><value>Voice preview stopped.</value></data>
   <data name="VoiceStopPreview" xml:space="preserve"><value>Stop voice preview</value></data>
+  <data name="AllFeeds" xml:space="preserve"><value>All</value></data>
+  <data name="AggregateLoading" xml:space="preserve"><value>Loading items from all sources…</value></data>
+  <data name="AggregateLoaded" xml:space="preserve"><value>Loaded {0} items from {1} of {2} sources.</value></data>
+  <data name="AggregateFailed" xml:space="preserve"><value>Could not load {0} sources: {1}. Showing items from successfully loaded sources.</value></data>
+  <data name="AggregateDateUnknown" xml:space="preserve"><value>Date unavailable</value></data>
+  <data name="AggregateSort_date" xml:space="preserve"><value>By date, newest first</value></data>
+  <data name="AggregateSort_source" xml:space="preserve"><value>By source, alphabetically</value></data>
+  <data name="RssAggregateSort.Header" xml:space="preserve"><value>Sort all RSS articles</value></data>
+  <data name="RssAggregateSort.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Sort all RSS articles</value></data>
+  <data name="PodcastAggregateSort.Header" xml:space="preserve"><value>Sort all podcast episodes</value></data>
+  <data name="PodcastAggregateSort.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Sort all podcast episodes</value></data>
 </root>

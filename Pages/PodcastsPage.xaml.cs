@@ -263,20 +263,27 @@ public sealed partial class PodcastsPage : Page
     {
         // Arrow keys and restored focus change selection, not the opened feed.
         CancelPendingLoad();
+        SetBusy(_busy);
     }
 
     private async void SubscriptionList_ItemClick(object sender, ItemClickEventArgs e)
     {
-        if (e.ClickedItem is SubscriptionView selected)
+        if (e.ClickedItem is SubscriptionView or AllFeedsView)
         {
             _pendingNotificationTarget = null;
-            SubscriptionList.SelectedItem = selected;
+            SubscriptionList.SelectedItem = e.ClickedItem;
             await LoadSelectedAsync();
         }
     }
 
     private async Task LoadSelectedAsync()
     {
+        if (ReferenceEquals(SubscriptionList.SelectedItem, _allFeeds))
+        {
+            await LoadAllAsync();
+            return;
+        }
+
         if (!TryGetPageLifetime(out var pageLifetime))
         {
             return;
@@ -598,7 +605,7 @@ public sealed partial class PodcastsPage : Page
     {
         _busy = value;
         AddButton.IsEnabled = !value;
-        RemoveButton.IsEnabled = !value;
+        RemoveButton.IsEnabled = !value && SubscriptionList.SelectedItem is SubscriptionView;
         RefreshButton.IsEnabled = !value;
     }
 
@@ -618,25 +625,4 @@ public sealed partial class PodcastsPage : Page
         _loaded &&
         ReferenceEquals(_pageLifetime, pageLifetime) &&
         pageLifetime.IsCurrent;
-}
-
-public sealed class PodcastEpisodeView : IAccessibleListItem
-{
-    public PodcastEpisodeView(FeedItem item, bool showDate = true)
-    {
-        Item = item;
-        Title = item.Title.Length > 0 ? item.Title : item.Url.AbsoluteUri;
-        Details = FeedPresentationPolicy.Details(item, showDate, includeDuration: true);
-        AccessibleName = string.IsNullOrEmpty(Details) ? Title : $"{Title}, {Details}";
-    }
-
-    public FeedItem Item { get; }
-
-    public string Title { get; }
-
-    public string Details { get; }
-
-    public string AccessibleName { get; }
-
-    public override string ToString() => AccessibleName;
 }

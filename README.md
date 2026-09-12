@@ -8,6 +8,11 @@ NVDA, keyboard navigation, high contrast, and enlarged text.
 ## Features
 
 - RSS and Atom subscriptions, including the TN.cz Atom variant.
+- An **All / Vše** row appears first with two or more RSS channels or podcasts.
+  It combines current items with title, source and date; RSS and podcast aggregate
+  sort choices are independent (newest first by default, or alphabetically by
+  source). Failed sources do not discard successful ones. This is a virtual view,
+  never an exported subscription. See [aggregate feeds](docs/AGGREGATE_FEEDS.md).
 - RSS articles open only in the user's default web browser; ARSS does not
   contain an article renderer.
 - Podcast enclosure discovery and playback in the standard WinUI
@@ -29,7 +34,8 @@ NVDA, keyboard navigation, high contrast, and enlarged text.
 - Czech and English resources, with an in-app language choice activated on next
   start. The default follows Windows and uses English for other locales.
 - Main RSS/podcast lists have normalized filters, configurable before or after
-  the list. Article and episode dates can be hidden separately. RSS supports a
+  the list. Single-feed article and episode dates can be hidden separately; All
+  always identifies each item's source and date. RSS supports a
   default channel and quick opening; the manager can copy/open subscription URLs.
 - First-run RSS defaults selected from the ARSS Contract by the user's language.
 - A keyboard- and screen-reader-friendly subscription manager with manual

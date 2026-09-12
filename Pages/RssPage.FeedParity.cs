@@ -9,7 +9,8 @@ namespace ARSS.Pages;
 public sealed partial class RssPage
 {
     // The saved collection is always Subscriptions, never this filtered projection.
-    public ObservableCollection<SubscriptionView> VisibleSubscriptions { get; } = [];
+    public ObservableCollection<object> VisibleSubscriptions { get; } = [];
+    private readonly AllFeedsView _allFeeds = new(Strings.Get("AllFeeds"));
     private string? _defaultRssFeedUrl;
 
     private void ConfigureFilterOrder()
@@ -36,12 +37,17 @@ public sealed partial class RssPage
     private void ApplyFeedFilter()
     {
         if (SubscriptionList is null || FeedFilterBox is null) return;
-        var selected = SubscriptionList.SelectedItem as SubscriptionView;
-        var projection = FeedPresentationPolicy.Filter(Subscriptions, item => item.Model, FeedFilterBox.Text);
+        var selected = SubscriptionList.SelectedItem;
+        var projection = FeedPresentationPolicy.Filter(Subscriptions, item => item.Model, FeedFilterBox.Text).Cast<object>().ToList();
+        if (AggregateFeeds.ShouldOffer(Subscriptions.Count) &&
+            ARSS.Core.Directories.DirectorySearch.Matches(FeedFilterBox.Text, _allFeeds.DisplayTitle))
+            projection.Insert(0, _allFeeds);
         if (VisibleSubscriptions.SequenceEqual(projection)) return;
         VisibleSubscriptions.Clear();
         foreach (var item in projection) VisibleSubscriptions.Add(item);
-        SubscriptionList.SelectedItem = projection.FirstOrDefault(item => item.Model.Id == selected?.Model.Id);
+        SubscriptionList.SelectedItem = projection.FirstOrDefault(item => ReferenceEquals(item, selected) ||
+            item is SubscriptionView view && selected is SubscriptionView previous && view.Model.Id == previous.Model.Id);
+        SetBusy(_busy);
     }
 
     private SubscriptionView CreateSubscriptionView(FeedSubscription subscription) =>
@@ -70,7 +76,7 @@ public sealed partial class RssPage
     {
         var defaultUrl = _services.SettingsStore.Load().DefaultRssFeedUrl;
         if (SubscriptionList.SelectedItem is null)
-            SubscriptionList.SelectedItem = VisibleSubscriptions.FirstOrDefault(item => FeedPresentationPolicy.IsDefault(item.Model, defaultUrl));
+            SubscriptionList.SelectedItem = VisibleSubscriptions.OfType<SubscriptionView>().FirstOrDefault(item => FeedPresentationPolicy.IsDefault(item.Model, defaultUrl));
     }
 
     private void SetDefaultButton_Click(object sender, RoutedEventArgs e)
@@ -88,7 +94,7 @@ public sealed partial class RssPage
             var all = Subscriptions.Select(item => item.Model).ToArray();
             Subscriptions.Clear();
             foreach (var item in all) Subscriptions.Add(CreateSubscriptionView(item));
-            SubscriptionList.SelectedItem = VisibleSubscriptions.FirstOrDefault(item => item.Model.Id == selected.Model.Id);
+            SubscriptionList.SelectedItem = VisibleSubscriptions.OfType<SubscriptionView>().FirstOrDefault(item => item.Model.Id == selected.Model.Id);
             StatusText.Text = Strings.Format("FeedParityDefaultSet", selected.Title);
         }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException)

@@ -58,7 +58,7 @@
                     ItemClick="SubscriptionList_ItemClick"
                     SelectionChanged="SubscriptionList_SelectionChanged"
                     KeyDown="SubscriptionList_KeyDown">
-                    <ListView.ItemTemplate><DataTemplate><TextBlock Text="{Binding Title}" TextWrapping="Wrap" /></DataTemplate></ListView.ItemTemplate>
+                    <ListView.ItemTemplate><DataTemplate><TextBlock Text="{Binding DisplayTitle}" TextWrapping="Wrap" /></DataTemplate></ListView.ItemTemplate>
                 </ListView>
             </Grid>
             <Grid x:Name="EpisodePane" Grid.Row="1" Grid.Column="0" RowSpacing="8">
@@ -77,6 +77,7 @@
                         <DataTemplate>
                             <StackPanel Padding="4" Spacing="2" AutomationProperties.Name="{Binding AccessibleName}">
                                 <TextBlock Text="{Binding Title}" TextWrapping="Wrap" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding SourceName}" TextWrapping="Wrap" />
                                 <TextBlock Text="{Binding Details}" TextWrapping="Wrap" Opacity="0.75" />
                             </StackPanel>
                         </DataTemplate>

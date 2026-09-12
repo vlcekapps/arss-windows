@@ -26,7 +26,9 @@ public sealed record AppSettings(
     int PodcastVoiceCheckIntervalMinutes = 0,
     bool VoiceBackgroundChecksEnabled = false,
     string RssVoiceGeneration = "",
-    string PodcastVoiceGeneration = "")
+    string PodcastVoiceGeneration = "",
+    string RssAggregateSort = "date",
+    string PodcastAggregateSort = "date")
 {
     public const int CheckManually = 0;
 
@@ -62,6 +64,8 @@ public sealed record AppSettings(
         PodcastPlaybackRate = double.IsFinite(PodcastPlaybackRate) ? Math.Clamp(PodcastPlaybackRate, 0.5, 2.0) : 1.0,
         RssNotificationSound = NormalizeSound(RssNotificationSound),
         PodcastNotificationSound = NormalizeSound(PodcastNotificationSound),
+        RssAggregateSort = Feeds.AggregateFeeds.NormalizeSort(RssAggregateSort),
+        PodcastAggregateSort = Feeds.AggregateFeeds.NormalizeSort(PodcastAggregateSort),
         DefaultRssFeedUrl = Uri.TryCreate(DefaultRssFeedUrl, UriKind.Absolute, out var uri) &&
             uri.Scheme is "http" or "https" && string.IsNullOrEmpty(uri.UserInfo) ? uri.AbsoluteUri : null,
     };

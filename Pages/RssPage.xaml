@@ -92,6 +92,7 @@
                         <DataTemplate>
                             <StackPanel Padding="4" Spacing="2" AutomationProperties.Name="{Binding AccessibleName}">
                                 <TextBlock Text="{Binding Title}" TextWrapping="Wrap" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding SourceName}" TextWrapping="Wrap" />
                                 <TextBlock Text="{Binding Published}" TextWrapping="Wrap" Opacity="0.75" />
                             </StackPanel>
                         </DataTemplate>

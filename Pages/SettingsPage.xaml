@@ -33,6 +33,7 @@
             <TextBlock x:Uid="RssSettingsHeader" Style="{StaticResource SubtitleTextBlockStyle}" AutomationProperties.HeadingLevel="Level2" Margin="0,8,0,0" />
             <TextBlock x:Uid="RssSettingsInfo" TextWrapping="Wrap" />
             <CheckBox x:Name="ArticleDatesCheck" x:Uid="PreferencesArticleDates" Click="Preference_Changed" />
+            <ComboBox x:Name="RssAggregateSortCombo" x:Uid="RssAggregateSort" HorizontalAlignment="Stretch" SelectionChanged="Preference_Changed" />
             <ComboBox x:Name="RssSoundCombo" x:Uid="PreferencesRssSound" HorizontalAlignment="Stretch" SelectionChanged="Preference_Changed" />
             <Button x:Uid="PreferencesRssSoundPreview" Tag="rss" Click="SoundPreview_Click" />
             <ComboBox
@@ -47,6 +48,7 @@
             <TextBlock x:Uid="PodcastSettingsHeader" Style="{StaticResource SubtitleTextBlockStyle}" AutomationProperties.HeadingLevel="Level2" Margin="0,8,0,0" />
             <TextBlock x:Uid="PodcastSettingsInfo" TextWrapping="Wrap" />
             <CheckBox x:Name="EpisodeDatesCheck" x:Uid="PreferencesEpisodeDates" Click="Preference_Changed" />
+            <ComboBox x:Name="PodcastAggregateSortCombo" x:Uid="PodcastAggregateSort" HorizontalAlignment="Stretch" SelectionChanged="Preference_Changed" />
             <ComboBox x:Name="PodcastSoundCombo" x:Uid="PreferencesPodcastSound" HorizontalAlignment="Stretch" SelectionChanged="Preference_Changed" />
             <Button x:Uid="PreferencesPodcastSoundPreview" Tag="podcast" Click="SoundPreview_Click" />
             <ComboBox

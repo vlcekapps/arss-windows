@@ -189,21 +189,28 @@ public sealed partial class RssPage : Page
     {
         // Arrow keys and restored focus change selection, not the opened feed.
         CancelPendingLoad();
+        SetBusy(_busy);
     }
 
     private async void SubscriptionList_ItemClick(object sender, ItemClickEventArgs e)
     {
-        if (e.ClickedItem is SubscriptionView selected)
+        if (e.ClickedItem is SubscriptionView or AllFeedsView)
         {
             // Native ItemClick precedes SelectionChanged. Use the clicked row,
             // not the previous selection, and finish selection before loading.
-            SubscriptionList.SelectedItem = selected;
+            SubscriptionList.SelectedItem = e.ClickedItem;
             await LoadSelectedAsync();
         }
     }
 
     private async Task LoadSelectedAsync()
     {
+        if (ReferenceEquals(SubscriptionList.SelectedItem, _allFeeds))
+        {
+            await LoadAllAsync();
+            return;
+        }
+
         if (SubscriptionList.SelectedItem is not SubscriptionView selectedView)
         {
             StatusText.Text = Strings.Get("NoSelection");
@@ -359,30 +366,9 @@ public sealed partial class RssPage : Page
     {
         _busy = value;
         AddButton.IsEnabled = !value;
-        RemoveButton.IsEnabled = !value;
+        RemoveButton.IsEnabled = !value && SubscriptionList.SelectedItem is SubscriptionView;
         RefreshButton.IsEnabled = !value;
-        SetDefaultButton.IsEnabled = !value;
+        SetDefaultButton.IsEnabled = !value && SubscriptionList.SelectedItem is SubscriptionView;
         OpenDefaultButton.IsEnabled = !value;
     }
-}
-
-public sealed class FeedItemView : IAccessibleListItem
-{
-    public FeedItemView(FeedItem item, bool showDate = true)
-    {
-        Item = item;
-        Title = item.Title.Length > 0 ? item.Title : item.Url.AbsoluteUri;
-        Published = FeedPresentationPolicy.Details(item, showDate, includeDuration: false);
-        AccessibleName = string.IsNullOrEmpty(Published) ? Title : $"{Title}, {Published}";
-    }
-
-    public FeedItem Item { get; }
-
-    public string Title { get; }
-
-    public string Published { get; }
-
-    public string AccessibleName { get; }
-
-    public override string ToString() => AccessibleName;
 }

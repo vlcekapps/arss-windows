@@ -57,6 +57,8 @@ public sealed partial class SettingsPage : Page
             PopulatePreference(LanguageCombo, ["system", "cs", "en"], settings.Language, "PreferencesLanguage_");
             PopulatePreference(RssSoundCombo, AppSettings.NotificationSounds, settings.RssNotificationSound, "PreferencesSound_");
             PopulatePreference(PodcastSoundCombo, AppSettings.NotificationSounds, settings.PodcastNotificationSound, "PreferencesSound_");
+            PopulatePreference(RssAggregateSortCombo, ["date", "source"], settings.RssAggregateSort, "AggregateSort_");
+            PopulatePreference(PodcastAggregateSortCombo, ["date", "source"], settings.PodcastAggregateSort, "AggregateSort_");
             FilterBeforeListCheck.IsChecked = settings.FilterBeforeList;
             ArticleDatesCheck.IsChecked = settings.ShowArticleDates;
             EpisodeDatesCheck.IsChecked = settings.ShowEpisodeDates;
@@ -93,6 +95,10 @@ public sealed partial class SettingsPage : Page
                     => settings with { RssNotificationSound = sound },
                 var control when ReferenceEquals(control, PodcastSoundCombo) && PodcastSoundCombo.SelectedItem is ComboBoxItem { Tag: string sound }
                     => settings with { PodcastNotificationSound = sound },
+                var control when ReferenceEquals(control, RssAggregateSortCombo) && RssAggregateSortCombo.SelectedItem is ComboBoxItem { Tag: string sort }
+                    => settings with { RssAggregateSort = sort },
+                var control when ReferenceEquals(control, PodcastAggregateSortCombo) && PodcastAggregateSortCombo.SelectedItem is ComboBoxItem { Tag: string sort }
+                    => settings with { PodcastAggregateSort = sort },
                 var control when ReferenceEquals(control, FilterBeforeListCheck) => settings with { FilterBeforeList = FilterBeforeListCheck.IsChecked == true },
                 var control when ReferenceEquals(control, ArticleDatesCheck) => settings with { ShowArticleDates = ArticleDatesCheck.IsChecked == true },
                 var control when ReferenceEquals(control, EpisodeDatesCheck) => settings with { ShowEpisodeDates = EpisodeDatesCheck.IsChecked == true },
