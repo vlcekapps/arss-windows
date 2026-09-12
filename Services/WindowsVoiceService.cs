@@ -28,10 +28,14 @@ public sealed class WindowsVoiceService
     // This deliberately does not inspect app-notification permission. Windows
     // suppresses speech on an inactive/locked desktop, full-screen or presentation.
     // This legacy API is not a complete detector of all Windows Focus/DND modes.
-    public static bool CanSpeakNow() =>
-        SHQueryUserNotificationState(out var state) >= 0 && state == 5;
+    public static bool CanSpeakNow(bool userInitiated = false)
+    {
+        var result = SHQueryUserNotificationState(out var state);
+        return VoiceSessionPolicy.CanSpeak(result, state, userInitiated);
+    }
 
-    public async Task SpeakAsync(string text, CancellationToken cancellationToken, Func<bool>? stillEnabled = null)
+    public async Task SpeakAsync(string text, CancellationToken cancellationToken, Func<bool>? stillEnabled = null,
+        bool userInitiated = false)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(text);
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
@@ -40,13 +44,13 @@ public sealed class WindowsVoiceService
         Directory.CreateDirectory(Path.GetDirectoryName(_leasePath)!);
         using var lease = await AcquireSpeechLeaseAsync(token).ConfigureAwait(false);
         CheckEnabled();
-        if (!CanSpeakNow()) throw new InvalidOperationException("The current Windows session does not accept spoken alerts.");
+        if (!CanSpeakNow(userInitiated)) throw new InvalidOperationException("The current Windows session does not accept spoken alerts.");
 
         using var synthesizer = new SpeechSynthesizer(); // Keep the user's default OneCore voice.
         using var stream = await synthesizer.SynthesizeTextToStreamAsync(text).AsTask(token).ConfigureAwait(false);
         token.ThrowIfCancellationRequested();
         CheckEnabled();
-        if (!CanSpeakNow()) throw new InvalidOperationException("The Windows session became unavailable for spoken alerts.");
+        if (!CanSpeakNow(userInitiated)) throw new InvalidOperationException("The Windows session became unavailable for spoken alerts.");
         using var source = MediaSource.CreateFromStream(stream, stream.ContentType);
         using var player = new MediaPlayer { AutoPlay = false, AudioCategory = MediaPlayerAudioCategory.Speech };
         player.CommandManager.IsEnabled = false;
@@ -72,7 +76,7 @@ public sealed class WindowsVoiceService
                 if (completion.Task.IsCompleted) break;
                 token.ThrowIfCancellationRequested();
                 CheckEnabled();
-                if (!CanSpeakNow()) throw new InvalidOperationException("The Windows session no longer accepts spoken alerts.");
+                if (!CanSpeakNow(userInitiated)) throw new InvalidOperationException("The Windows session no longer accepts spoken alerts.");
             }
             await completion.Task.ConfigureAwait(false);
         }

@@ -126,6 +126,7 @@ Push-Location $repoRoot
 try {
     & (Join-Path $PSScriptRoot "verify-feed-navigation.ps1")
     & (Join-Path $PSScriptRoot "verify-guide-details.ps1")
+    & (Join-Path $PSScriptRoot "verify-voice-preview.ps1")
     & (Join-Path $PSScriptRoot "verify-build-matrix.ps1") -Platform $Platform -ExpectedRuntimeIdentifier $runtimeIdentifier
     if (-not $SkipPublish) {
         if (Test-Path -LiteralPath $PublishDirectory) {

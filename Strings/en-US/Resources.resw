@@ -290,4 +290,5 @@
   <data name="VoiceSettingsSaved" xml:space="preserve"><value>Independent voice check settings saved.</value></data>
   <data name="VoicePreviewCompleted" xml:space="preserve"><value>Voice preview completed.</value></data>
   <data name="VoicePreviewStopped" xml:space="preserve"><value>Voice preview stopped.</value></data>
+  <data name="VoiceStopPreview" xml:space="preserve"><value>Stop voice preview</value></data>
 </root>

@@ -290,4 +290,5 @@
   <data name="VoiceSettingsSaved" xml:space="preserve"><value>Nastavení samostatných hlasových kontrol je uložené.</value></data>
   <data name="VoicePreviewCompleted" xml:space="preserve"><value>Hlasová ukázka byla přečtena.</value></data>
   <data name="VoicePreviewStopped" xml:space="preserve"><value>Hlasová ukázka byla zastavena.</value></data>
+  <data name="VoiceStopPreview" xml:space="preserve"><value>Zastavit hlasovou ukázku</value></data>
 </root>

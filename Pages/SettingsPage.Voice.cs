@@ -90,18 +90,24 @@ public sealed partial class SettingsPage
 
     private async void VoicePreview_Click(object sender, RoutedEventArgs e)
     {
-        if (_voicePreview is not null) return;
+        if (_voicePreview is not null) { _voicePreview.Cancel(); return; }
+        if (sender is not Button previewButton) return;
         var kind = sender is Button { Tag: "rss" } ? MonitorKind.Rss : MonitorKind.Podcast;
         using var cancellation = new CancellationTokenSource();
         _voicePreview = cancellation;
-        StopVoiceButton.IsEnabled = true;
-        RssVoicePreviewButton.IsEnabled = PodcastVoicePreviewButton.IsEnabled = false;
+        // Keep the invoked button enabled and focused. It becomes the local Stop
+        // action instead of moving keyboard/NVDA focus to the subscription manager.
+        var originalContent = previewButton.Content;
         try
         {
+            StopVoiceButton.IsEnabled = true;
+            previewButton.Content = Strings.Get("VoiceStopPreview");
+            RssVoicePreviewButton.IsEnabled = ReferenceEquals(previewButton, RssVoicePreviewButton);
+            PodcastVoicePreviewButton.IsEnabled = ReferenceEquals(previewButton, PodcastVoicePreviewButton);
             var text = VoiceNotificationPolicy.Format(kind, kind == MonitorKind.Rss ? "tn.cz" : Strings.Get("VoiceExamplePodcast"),
                 Strings.Get(kind == MonitorKind.Rss ? "VoiceExampleArticle" : "VoiceExampleEpisode"),
                 CultureInfo.CurrentUICulture.TwoLetterISOLanguageName);
-            await AppServices.Current.VoiceMonitoring.Voice.SpeakAsync(text, cancellation.Token);
+            await AppServices.Current.VoiceMonitoring.Voice.SpeakAsync(text, cancellation.Token, userInitiated: true);
             if (IsLoaded) ShowSettingsStatus("VoicePreviewCompleted");
         }
         catch (OperationCanceledException) { if (IsLoaded) ShowSettingsStatus("VoicePreviewStopped"); }
@@ -113,6 +119,9 @@ public sealed partial class SettingsPage
         finally
         {
             _voicePreview = null;
+            previewButton.Content = originalContent;
+            if (IsLoaded && ReferenceEquals(Microsoft.UI.Xaml.Input.FocusManager.GetFocusedElement(XamlRoot), StopVoiceButton))
+                previewButton.Focus(FocusState.Programmatic);
             StopVoiceButton.IsEnabled = false;
             RssVoicePreviewButton.IsEnabled = PodcastVoicePreviewButton.IsEnabled = true;
         }

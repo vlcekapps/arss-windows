@@ -11,8 +11,10 @@ baseline. Further checks say only `source reports. title` for RSS or
 `podcast releases. title` for episodes, localized in Czech and English. They never
 open a browser, change selection, start a podcast or capture media transport keys.
 The default Windows OneCore voice is used without changing Windows or NVDA
-settings. Preview buttons speak synthetic examples and do not enable monitoring;
-the Stop preview button and leaving Settings cancel only that preview.
+settings. Preview buttons speak synthetic examples and do not enable monitoring.
+During a preview the invoked button stays enabled and becomes a Stop action, so
+keyboard focus remains on it. That button, the common Stop preview button and
+leaving Settings cancel only that preview.
 
 ## Delivery and quiet conditions
 
@@ -31,8 +33,12 @@ removed, and source/title lengths are limited. Unfinished items retry later rath
 than being silently acknowledged. Cancellation and saved settings are checked
 throughout playback; no screen reader or other media player is stopped.
 
-Speech waits when `SHQueryUserNotificationState` does not accept notifications,
-including a locked/inactive desktop, presentation or full-screen application.
+Automatic speech waits when `SHQueryUserNotificationState` reports an absent
+desktop, presentation, full-screen/busy or initial quiet-time state. The modern
+app state `QUNS_APP` is allowed: it identifies a running Store-style app, not
+a request for silence. Explicit previews requested in ARSS may play during the
+known busy/quiet states, but never on a locked/inactive desktop or after a failed
+or unknown session-state query. Session safety is checked throughout playback.
 This API **does not reliably cover every modern Windows Do Not Disturb/Focus
 mode**. Since speech is independent audio, users should switch voice checks off
 when that additional silence is required. Ordinary Windows notification sounds

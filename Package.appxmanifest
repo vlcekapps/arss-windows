@@ -12,7 +12,7 @@
   <Identity
     Name="74C3599B-D810-41BA-8B4C-F4B1F73DA9F4"
     Publisher="CN=AppPublisher"
-    Version="1.10.0.0" />
+    Version="1.10.1.0" />
 
   <mp:PhoneIdentity PhoneProductId="74C3599B-D810-41BA-8B4C-F4B1F73DA9F4" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
 
