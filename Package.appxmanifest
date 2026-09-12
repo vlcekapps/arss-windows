@@ -4,13 +4,15 @@
   xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
   xmlns:mp="http://schemas.microsoft.com/appx/2014/phone/manifest"
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:com="http://schemas.microsoft.com/appx/manifest/com/windows10"
+  xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
   xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
-  IgnorableNamespaces="uap rescap">
+  IgnorableNamespaces="uap com desktop rescap">
 
   <Identity
     Name="74C3599B-D810-41BA-8B4C-F4B1F73DA9F4"
     Publisher="CN=AppPublisher"
-    Version="1.0.0.0" />
+    Version="1.10.0.0" />
 
   <mp:PhoneIdentity PhoneProductId="74C3599B-D810-41BA-8B4C-F4B1F73DA9F4" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
 
@@ -42,6 +44,18 @@
         <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" />
         <uap:SplashScreen Image="Assets\SplashScreen.png" />
       </uap:VisualElements>
+      <Extensions>
+        <desktop:Extension Category="windows.toastNotificationActivation">
+          <desktop:ToastNotificationActivation ToastActivatorCLSID="D12EA413-77B1-48C0-984D-0EAE93620C76" />
+        </desktop:Extension>
+        <com:Extension Category="windows.comServer">
+          <com:ComServer>
+            <com:ExeServer Executable="ARSS.exe" Arguments="----AppNotificationActivated:" DisplayName="ARSS">
+              <com:Class Id="D12EA413-77B1-48C0-984D-0EAE93620C76" DisplayName="ARSS" />
+            </com:ExeServer>
+          </com:ComServer>
+        </com:Extension>
+      </Extensions>
     </Application>
   </Applications>
 

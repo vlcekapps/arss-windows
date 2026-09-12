@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="ARSS.Pages.SubscriptionManagerPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Loaded="Page_Loaded"
+    Unloaded="Page_Unloaded">
+
+    <Grid Padding="24,16,24,16" RowSpacing="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock
+            x:Name="PageTitle"
+            Style="{StaticResource TitleTextBlockStyle}"
+            TextWrapping="Wrap"
+            AutomationProperties.HeadingLevel="Level1" />
+
+        <ScrollViewer
+            Grid.Row="1"
+            HorizontalScrollBarVisibility="Disabled"
+            HorizontalScrollMode="Disabled"
+            VerticalScrollBarVisibility="Auto"
+            VerticalScrollMode="Auto">
+            <StackPanel Spacing="12">
+                <StackPanel Spacing="8">
+                    <TextBlock
+                        x:Uid="CurrentSubscriptionsHeader"
+                        Style="{StaticResource SubtitleTextBlockStyle}"
+                        AutomationProperties.HeadingLevel="Level2" />
+                    <TextBox
+                        x:Name="FilterBox"
+                        x:Uid="SubscriptionFilterBox"
+                        AccessKey="F"
+                        MaxLength="512"
+                        TextChanged="FilterBox_TextChanged" />
+                    <ScrollViewer
+                        HorizontalScrollBarVisibility="Auto"
+                        HorizontalScrollMode="Auto"
+                        VerticalScrollBarVisibility="Disabled"
+                        VerticalScrollMode="Disabled">
+                        <StackPanel Padding="0,0,0,4" Orientation="Horizontal" Spacing="8">
+                            <Button x:Name="AddManualButton" x:Uid="AddManualSubscriptionButton" AccessKey="A" Click="AddManualButton_Click" />
+                            <Button x:Name="RenameButton" x:Uid="RenameSubscriptionButton" AccessKey="R" Click="RenameButton_Click" />
+                            <Button x:Name="RemoveButton" x:Uid="RemoveSubscriptionButton" AccessKey="D" Click="RemoveButton_Click" />
+                            <Button x:Name="SetDefaultButton" x:Uid="FeedParitySetDefault" Click="SetDefaultButton_Click" />
+                            <Button x:Name="CopyFeedUrlButton" x:Uid="FeedParityCopyUrl" Click="CopyFeedUrlButton_Click" />
+                            <Button x:Name="OpenFeedUrlButton" x:Uid="FeedParityOpenUrl" Click="OpenFeedUrlButton_Click" />
+                            <Button x:Name="ImportButton" x:Uid="ImportOpmlButton" AccessKey="I" Click="ImportButton_Click" />
+                            <Button x:Name="ExportButton" x:Uid="ExportOpmlButton" AccessKey="E" Click="ExportButton_Click" />
+                        </StackPanel>
+                    </ScrollViewer>
+                </StackPanel>
+
+                <ListView
+                    x:Name="CurrentSubscriptionList"
+                    x:Uid="ManagedSubscriptionList"
+                    MinHeight="180"
+                    MaxHeight="320"
+                    ItemsSource="{x:Bind VisibleSubscriptions}"
+                    ContextRequested="CurrentSubscriptionList_ContextRequested"
+                    SelectionChanged="CurrentSubscriptionList_SelectionChanged"
+                    KeyDown="CurrentSubscriptionList_KeyDown">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Padding="4" Spacing="2" AutomationProperties.Name="{Binding AccessibleName}">
+                                <TextBlock Text="{Binding DisplayTitle}" TextWrapping="Wrap" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding Url}" TextWrapping="Wrap" Opacity="0.75" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+
+                <StackPanel Spacing="8">
+                    <TextBlock
+                        x:Name="DirectoryHeader"
+                        Style="{StaticResource SubtitleTextBlockStyle}"
+                        TextWrapping="Wrap"
+                        AutomationProperties.HeadingLevel="Level2" />
+                    <TextBlock x:Name="DirectoryNote" TextWrapping="Wrap" />
+                    <Grid x:Name="DirectorySearchGrid" ColumnSpacing="8">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition x:Name="DirectoryQueryColumn" Width="*" />
+                            <ColumnDefinition x:Name="DirectorySearchButtonColumn" Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="SearchLayoutStates">
+                                <VisualState x:Name="NarrowSearchLayout">
+                                    <VisualState.StateTriggers>
+                                        <AdaptiveTrigger MinWindowWidth="0" />
+                                    </VisualState.StateTriggers>
+                                    <VisualState.Setters>
+                                        <Setter Target="DirectorySearchGrid.ColumnSpacing" Value="0" />
+                                        <Setter Target="DirectorySearchGrid.RowSpacing" Value="8" />
+                                        <Setter Target="DirectoryQueryColumn.Width" Value="*" />
+                                        <Setter Target="DirectorySearchButtonColumn.Width" Value="0" />
+                                        <Setter Target="SearchDirectoryButton.(Grid.Row)" Value="1" />
+                                        <Setter Target="SearchDirectoryButton.(Grid.Column)" Value="0" />
+                                        <Setter Target="SearchDirectoryButton.HorizontalAlignment" Value="Left" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="WideSearchLayout">
+                                    <VisualState.StateTriggers>
+                                        <AdaptiveTrigger MinWindowWidth="640" />
+                                    </VisualState.StateTriggers>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <TextBox
+                            x:Name="DirectoryQueryBox"
+                            x:Uid="DirectoryQueryBox"
+                            AccessKey="H"
+                            MaxLength="200"
+                            KeyDown="DirectoryQueryBox_KeyDown" />
+                        <Button
+                            x:Name="SearchDirectoryButton"
+                            x:Uid="SearchDirectoryButton"
+                            Grid.Column="1"
+                            AccessKey="S"
+                            Click="SearchDirectoryButton_Click" />
+                    </Grid>
+                    <Button
+                        x:Name="AddDirectoryResultButton"
+                        x:Uid="AddDirectoryResultButton"
+                        AccessKey="V"
+                        Click="AddDirectoryResultButton_Click" />
+                </StackPanel>
+
+                <ListView
+                    x:Name="DirectoryResultList"
+                    x:Uid="DirectoryResultList"
+                    MinHeight="180"
+                    MaxHeight="320"
+                    ItemsSource="{x:Bind DirectoryResults}"
+                    SelectionChanged="DirectoryResultList_SelectionChanged"
+                    KeyDown="DirectoryResultList_KeyDown">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Padding="4" Spacing="2" AutomationProperties.Name="{Binding AccessibleName}">
+                                <TextBlock Text="{Binding Title}" TextWrapping="Wrap" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding Details}" TextWrapping="Wrap" Opacity="0.75" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </StackPanel>
+        </ScrollViewer>
+
+        <TextBlock
+            x:Name="StatusText"
+            Grid.Row="2"
+            TextWrapping="Wrap"
+            AutomationProperties.LiveSetting="Polite" />
+    </Grid>
+</Page>

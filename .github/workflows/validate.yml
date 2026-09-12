@@ -45,6 +45,10 @@ jobs:
         shell: pwsh
         run: ./scripts/verify-build-matrix.ps1
 
+      - name: Verify feed navigation source contracts (not a UI test)
+        shell: pwsh
+        run: ./scripts/verify-feed-navigation.ps1
+
       - name: Verify exact contract snapshot and lock
         run: python scripts/sync-contract.py --source _contract --check
 
@@ -61,7 +65,7 @@ jobs:
         run: dotnet build ARSS.csproj -c Debug -p:Platform=x64 --no-restore
 
   release:
-    name: Release publish (${{ matrix.platform }})
+    name: Release installer (${{ matrix.platform }})
     needs: windows
     runs-on: windows-2025
     timeout-minutes: 30
@@ -91,25 +95,47 @@ jobs:
           -Platform "${{ matrix.platform }}"
           -ExpectedRuntimeIdentifier "${{ matrix.rid }}"
 
-      - name: Restore locked Release graph
-        run: >-
-          dotnet restore ARSS.csproj --locked-mode
-          -p:Configuration=Release
-          -p:Platform=${{ matrix.platform }}
-          -p:AppRuntimeIdentifier=${{ matrix.rid }}
-          -p:AppSelfContained=true
+      - name: Install checksum-pinned official Inno Setup compiler
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $pin = Get-Content installer/inno-setup-toolchain.json -Raw | ConvertFrom-Json
+          $downloadPath = Join-Path $env:RUNNER_TEMP "innosetup-$($pin.version)-x64.exe"
+          Invoke-WebRequest -Uri $pin.url -OutFile $downloadPath
+          if ((Get-FileHash -LiteralPath $downloadPath -Algorithm SHA256).Hash -ine $pin.sha256) {
+            throw "Inno Setup download does not match the committed SHA256 pin."
+          }
+          $signature = Get-AuthenticodeSignature -LiteralPath $downloadPath
+          if ($signature.Status -ne "Valid" -or $signature.SignerCertificate.Subject -notmatch 'Pyrsys B\.V\.') {
+            throw "The official Inno Setup Authenticode signature is not valid."
+          }
+          $compilerDirectory = Join-Path $env:RUNNER_TEMP "Inno Setup 7"
+          $arguments = @("/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/SP-", "/CURRENTUSER", "/DIR=`"$compilerDirectory`"", "/NOICONS")
+          $process = Start-Process -FilePath $downloadPath -ArgumentList $arguments -WindowStyle Hidden -Wait -PassThru
+          if ($process.ExitCode -ne 0) { throw "Inno Setup installation failed ($($process.ExitCode))." }
+          if (-not (Test-Path -LiteralPath (Join-Path $compilerDirectory "ISCC.exe"))) {
+            throw "Inno Setup did not install its compiler."
+          }
 
-      - name: Publish Release application
-        run: >-
-          dotnet publish ARSS.csproj -c Release
-          -p:Platform=${{ matrix.platform }}
-          -p:AppRuntimeIdentifier=${{ matrix.rid }}
-          -p:AppSelfContained=true
-          --no-restore
-
-      - name: Verify Release privacy and PE architecture
+      - name: Verify installer policy for every architecture
         shell: pwsh
         run: >-
-          ./scripts/verify-publish-output.ps1
-          -PublishDirectory "bin/${{ matrix.platform }}/Release/net10.0-windows10.0.26100.0/${{ matrix.rid }}/publish"
-          -ExpectedPlatform "${{ matrix.platform }}"
+          ./scripts/test-installer.ps1
+          -InnoSetupCompiler "${{ runner.temp }}/Inno Setup 7/ISCC.exe"
+
+      - name: Publish, verify, and build the Release installer
+        shell: pwsh
+        run: >-
+          ./scripts/build-installer.ps1
+          -Platform "${{ matrix.platform }}"
+          -InnoSetupCompiler "${{ runner.temp }}/Inno Setup 7/ISCC.exe"
+
+      - name: Upload the versioned installer and checksum
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ARSS-Windows-${{ matrix.platform }}-installer
+          path: |
+            artifacts/installers/*-Setup.exe
+            artifacts/installers/*-Setup.exe.sha256
+          if-no-files-found: error
+          retention-days: 30

@@ -9,28 +9,13 @@
     <Grid Padding="24,16,24,16" RowSpacing="12">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
         <TextBlock x:Uid="PodcastPageTitle" Style="{StaticResource TitleTextBlockStyle}" AutomationProperties.HeadingLevel="Level1" />
-        <ScrollViewer
-            Grid.Row="1"
-            HorizontalScrollBarVisibility="Auto"
-            HorizontalScrollMode="Auto"
-            VerticalScrollBarVisibility="Disabled"
-            VerticalScrollMode="Disabled">
-            <StackPanel Padding="0,0,0,4" Orientation="Horizontal" Spacing="8">
-                <Button x:Name="AddButton" x:Uid="AddPodcastButton" AccessKey="A" Click="AddButton_Click" />
-                <Button x:Name="RemoveButton" x:Uid="RemovePodcastButton" AccessKey="D" Click="RemoveButton_Click" />
-                <Button x:Name="RefreshButton" x:Uid="RefreshPodcastButton" AccessKey="R" Click="RefreshButton_Click">
-                    <Button.KeyboardAccelerators><KeyboardAccelerator Key="F5" /></Button.KeyboardAccelerators>
-                </Button>
-                <Button x:Name="BackButton" x:Uid="PodcastBackButton" AccessKey="B" Click="BackButton_Click" Visibility="Collapsed" />
-            </StackPanel>
-        </ScrollViewer>
-        <Grid x:Name="PodcastContentGrid" Grid.Row="2" RowSpacing="12">
+        <Grid x:Name="PodcastContentGrid" Grid.Row="1" RowSpacing="12">
             <Grid.RowDefinitions>
                 <RowDefinition x:Name="PrimaryContentRow" Height="*" />
                 <RowDefinition x:Name="SecondaryContentRow" Height="*" />
@@ -59,13 +44,18 @@
                 </VisualStateGroup>
             </VisualStateManager.VisualStateGroups>
             <Grid x:Name="SubscriptionPane" RowSpacing="8">
-                <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition x:Name="FilterRow" Height="Auto" /><RowDefinition x:Name="ListRow" Height="*" /></Grid.RowDefinitions>
                 <TextBlock x:Uid="PodcastSubscriptionsHeader" Style="{StaticResource SubtitleTextBlockStyle}" AutomationProperties.HeadingLevel="Level2" />
+                <TextBox x:Name="FeedFilterBox" x:Uid="FeedParityPodcastFilter" Grid.Row="1" MaxLength="512" TextChanged="FeedFilterBox_TextChanged" />
                 <ListView
                     x:Name="SubscriptionList"
                     x:Uid="PodcastSubscriptionList"
-                    Grid.Row="1"
-                    ItemsSource="{x:Bind Subscriptions}"
+                    Grid.Row="2"
+                    IsItemClickEnabled="True"
+                    IsTabStop="True"
+                    SelectionMode="Single"
+                    ItemsSource="{x:Bind VisibleSubscriptions}"
+                    ItemClick="SubscriptionList_ItemClick"
                     SelectionChanged="SubscriptionList_SelectionChanged"
                     KeyDown="SubscriptionList_KeyDown">
                     <ListView.ItemTemplate><DataTemplate><TextBlock Text="{Binding Title}" TextWrapping="Wrap" /></DataTemplate></ListView.ItemTemplate>
@@ -79,9 +69,10 @@
                     x:Uid="PodcastEpisodeList"
                     Grid.Row="1"
                     IsItemClickEnabled="True"
+                    IsTabStop="True"
+                    SelectionMode="Single"
                     ItemsSource="{x:Bind Episodes}"
-                    ItemClick="EpisodeList_ItemClick"
-                    KeyDown="EpisodeList_KeyDown">
+                    ItemClick="EpisodeList_ItemClick">
                     <ListView.ItemTemplate>
                         <DataTemplate>
                             <StackPanel Padding="4" Spacing="2" AutomationProperties.Name="{Binding AccessibleName}">
@@ -93,13 +84,36 @@
                 </ListView>
             </Grid>
         </Grid>
+        <ScrollViewer
+            Grid.Row="2"
+            HorizontalScrollBarVisibility="Auto"
+            HorizontalScrollMode="Auto"
+            VerticalScrollBarVisibility="Disabled"
+            VerticalScrollMode="Disabled">
+            <StackPanel Padding="0,0,0,4" Orientation="Horizontal" Spacing="8">
+                <Button x:Name="BackButton" x:Uid="PodcastBackButton" AccessKey="B" Click="BackButton_Click" Visibility="Collapsed" />
+                <Button x:Name="AddButton" x:Uid="AddPodcastButton" AccessKey="A" Click="AddButton_Click" />
+                <Button x:Name="RemoveButton" x:Uid="RemovePodcastButton" AccessKey="D" Click="RemoveButton_Click" />
+                <Button x:Name="RefreshButton" x:Uid="RefreshPodcastButton" AccessKey="R" Click="RefreshButton_Click">
+                    <Button.KeyboardAccelerators><KeyboardAccelerator Key="F5" /></Button.KeyboardAccelerators>
+                </Button>
+            </StackPanel>
+        </ScrollViewer>
+        <StackPanel Grid.Row="3" Spacing="8">
         <MediaPlayerElement
             x:Name="PodcastPlayer"
             x:Uid="PodcastPlayer"
-            Grid.Row="3"
             AreTransportControlsEnabled="True"
             AutoPlay="True"
             MinHeight="72" />
+        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" VerticalScrollMode="Disabled">
+            <StackPanel Orientation="Horizontal" Spacing="8" Padding="0,0,0,4">
+                <Button x:Name="SeekBackButton" x:Uid="PlayerParitySeekBack" Click="SeekBackButton_Click" />
+                <Button x:Name="SeekForwardButton" x:Uid="PlayerParitySeekForward" Click="SeekForwardButton_Click" />
+                <ComboBox x:Name="PlaybackRateCombo" x:Uid="PlayerParityRate" SelectionChanged="PlaybackRateCombo_SelectionChanged" MinWidth="160" />
+            </StackPanel>
+        </ScrollViewer>
+        </StackPanel>
         <TextBlock x:Name="StatusText" Grid.Row="4" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
     </Grid>
 </Page>

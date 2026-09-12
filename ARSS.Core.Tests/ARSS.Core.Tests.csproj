@@ -22,6 +22,13 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- Exercise the actual UI-independent presentation types, not test copies.
+         WinUI container and focus behavior still needs an on-device UIA pass. -->
+    <Compile Include="..\Pages\PageViewModels.cs" Link="Presentation\PageViewModels.cs" />
+    <Compile Include="..\Services\IAccessibleListItem.cs" Link="Presentation\IAccessibleListItem.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Using Include="Xunit" />
   </ItemGroup>
 

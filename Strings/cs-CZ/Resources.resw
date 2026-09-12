@@ -23,6 +23,8 @@
   <data name="RssArticlesHeader.Text" xml:space="preserve"><value>Články</value></data>
   <data name="RssSubscriptionList.AutomationProperties.Name" xml:space="preserve"><value>RSS kanály</value></data>
   <data name="RssArticleList.AutomationProperties.Name" xml:space="preserve"><value>Články ve vybraném RSS kanálu</value></data>
+  <data name="RssSubscriptionList.AutomationProperties.HelpText" xml:space="preserve"><value>Backspace přejde do hlavní nabídky sekcí.</value></data>
+  <data name="RssArticleList.AutomationProperties.HelpText" xml:space="preserve"><value>Backspace se vrátí na seznam RSS kanálů.</value></data>
   <data name="AddRssButton.Content" xml:space="preserve"><value>Přidat kanál</value></data>
   <data name="RemoveRssButton.Content" xml:space="preserve"><value>Odstranit</value></data>
   <data name="RefreshRssButton.Content" xml:space="preserve"><value>Obnovit</value></data>
@@ -32,6 +34,8 @@
   <data name="PodcastEpisodesHeader.Text" xml:space="preserve"><value>Epizody</value></data>
   <data name="PodcastSubscriptionList.AutomationProperties.Name" xml:space="preserve"><value>Odebírané podcasty</value></data>
   <data name="PodcastEpisodeList.AutomationProperties.Name" xml:space="preserve"><value>Epizody ve vybraném podcastu</value></data>
+  <data name="PodcastSubscriptionList.AutomationProperties.HelpText" xml:space="preserve"><value>Backspace přejde do hlavní nabídky sekcí.</value></data>
+  <data name="PodcastEpisodeList.AutomationProperties.HelpText" xml:space="preserve"><value>Backspace se vrátí na seznam podcastů.</value></data>
   <data name="AddPodcastButton.Content" xml:space="preserve"><value>Přidat podcast</value></data>
   <data name="RemovePodcastButton.Content" xml:space="preserve"><value>Odstranit</value></data>
   <data name="RefreshPodcastButton.Content" xml:space="preserve"><value>Obnovit</value></data>
@@ -52,11 +56,34 @@
   <data name="GuideProgramList.AutomationProperties.Name" xml:space="preserve"><value>Pořady pro vybranou stanici a datum</value></data>
   <data name="SettingsPageTitle.Text" xml:space="preserve"><value>Nastavení</value></data>
   <data name="CommonSettingsHeader.Text" xml:space="preserve"><value>Společná nastavení</value></data>
-  <data name="LanguageInfo.Text" xml:space="preserve"><value>ARSS se řídí jazykem zobrazení Windows. K dispozici je čeština a angličtina.</value></data>
+  <data name="LanguageInfo.Text" xml:space="preserve"><value>Vyberte češtinu, angličtinu nebo jazyk podle Windows. Změna jazyka se projeví po novém spuštění ARSS.</value></data>
+  <data name="SettingsStatus.AutomationProperties.Name" xml:space="preserve"><value>Stav ukládání nastavení</value></data>
+  <data name="SettingsSaveFailed" xml:space="preserve"><value>Nastavení se nepodařilo uložit.</value></data>
   <data name="RssSettingsHeader.Text" xml:space="preserve"><value>RSS</value></data>
-  <data name="RssSettingsInfo.Text" xml:space="preserve"><value>Kanály spravujte přímo na stránce RSS. Články se vždy otevírají ve výchozím webovém prohlížeči.</value></data>
+  <data name="RssSettingsInfo.Text" xml:space="preserve"><value>Ve správci odběrů můžete přidávat kanály ručně nebo z vestavěného katalogu. Články se vždy otevírají ve výchozím webovém prohlížeči.</value></data>
+  <data name="RssCheckIntervalCombo.Header" xml:space="preserve"><value>Interval kontroly RSS</value></data>
+  <data name="RssCheckIntervalCombo.AutomationProperties.Name" xml:space="preserve"><value>Interval kontroly RSS</value></data>
+  <data name="RssCheckIntervalCombo.AutomationProperties.HelpText" xml:space="preserve"><value>Vyberte, jak často má ARSS kontrolovat nové články.</value></data>
+  <data name="RssCheckIntervalInfo.Text" xml:space="preserve"><value>V režimu Ručně se nové články načtou při otevření RSS kanálu. Kontroly po zavření vyžadují zapnutí ve společných nastaveních.</value></data>
+  <data name="ManageRssButton.Content" xml:space="preserve"><value>Spravovat RSS kanály</value></data>
   <data name="PodcastSettingsHeader.Text" xml:space="preserve"><value>Podcasty</value></data>
-  <data name="PodcastSettingsInfo.Text" xml:space="preserve"><value>Odběry spravujte na stránce Podcasty. Epizody se přehrávají ve vestavěném přístupném přehrávači.</value></data>
+  <data name="PodcastSettingsInfo.Text" xml:space="preserve"><value>Ve správci odběrů můžete přidávat podcasty ručně nebo je hledat ve veřejných katalozích. Epizody se přehrávají ve vestavěném přístupném přehrávači.</value></data>
+  <data name="PodcastCheckIntervalCombo.Header" xml:space="preserve"><value>Interval kontroly podcastů</value></data>
+  <data name="PodcastCheckIntervalCombo.AutomationProperties.Name" xml:space="preserve"><value>Interval kontroly podcastů</value></data>
+  <data name="PodcastCheckIntervalCombo.AutomationProperties.HelpText" xml:space="preserve"><value>Vyberte, jak často má ARSS kontrolovat nové podcastové epizody.</value></data>
+  <data name="PodcastCheckIntervalInfo.Text" xml:space="preserve"><value>V režimu Ručně se nové epizody načtou při otevření podcastu. Kontroly po zavření vyžadují zapnutí ve společných nastaveních.</value></data>
+  <data name="ManagePodcastsButton.Content" xml:space="preserve"><value>Spravovat podcasty</value></data>
+  <data name="CheckIntervalManual" xml:space="preserve"><value>Ručně</value></data>
+  <data name="CheckIntervalEveryMinute" xml:space="preserve"><value>Každou minutu</value></data>
+  <data name="CheckIntervalEvery5Minutes" xml:space="preserve"><value>Každých 5 minut</value></data>
+  <data name="CheckIntervalEvery10Minutes" xml:space="preserve"><value>Každých 10 minut</value></data>
+  <data name="CheckIntervalEvery15Minutes" xml:space="preserve"><value>Každých 15 minut</value></data>
+  <data name="CheckIntervalEvery30Minutes" xml:space="preserve"><value>Každých 30 minut</value></data>
+  <data name="CheckIntervalEvery45Minutes" xml:space="preserve"><value>Každých 45 minut</value></data>
+  <data name="CheckIntervalEveryHour" xml:space="preserve"><value>Každou hodinu</value></data>
+  <data name="CheckIntervalEvery3Hours" xml:space="preserve"><value>Každé 3 hodiny</value></data>
+  <data name="CheckIntervalEvery6Hours" xml:space="preserve"><value>Každých 6 hodin</value></data>
+  <data name="CheckIntervalEvery12Hours" xml:space="preserve"><value>Každých 12 hodin</value></data>
   <data name="AboutSettingsHeader.Text" xml:space="preserve"><value>O aplikaci</value></data>
   <data name="AboutPageTitle.Text" xml:space="preserve"><value>O aplikaci ARSS</value></data>
   <data name="AboutDescription.Text" xml:space="preserve"><value>ARSS je přístupná čtečka RSS, podcastů a televizního i rozhlasového programu.</value></data>
@@ -75,8 +102,11 @@
   <data name="NoSelection" xml:space="preserve"><value>Nejprve vyberte odběr.</value></data>
   <data name="SubscriptionRemoved" xml:space="preserve"><value>Odběr byl odstraněn.</value></data>
   <data name="OpeningBrowser" xml:space="preserve"><value>Článek otevírám ve výchozím prohlížeči.</value></data>
+  <data name="BrowserOpenFailed" xml:space="preserve"><value>Článek se nepodařilo otevřít ve výchozím webovém prohlížeči.</value></data>
   <data name="NoPlayableMedia" xml:space="preserve"><value>Tato epizoda nemá podporovanou zvukovou přílohu.</value></data>
+  <data name="OpeningEpisode" xml:space="preserve"><value>Otevírám epizodu {0}.</value></data>
   <data name="PlayingEpisode" xml:space="preserve"><value>Přehrávám {0}.</value></data>
+  <data name="PlaybackFailed" xml:space="preserve"><value>Epizodu {0} se nepodařilo přehrát.</value></data>
   <data name="LoadingGuide" xml:space="preserve"><value>Načítám program stanice {0}…</value></data>
   <data name="LoadedPrograms" xml:space="preserve"><value>Načteno {0} pořadů stanice {1}.</value></data>
   <data name="GuideLoadFailed" xml:space="preserve"><value>Program se nepodařilo načíst: {0}</value></data>
@@ -85,4 +115,179 @@
   <data name="NoDescription" xml:space="preserve"><value>Bez popisu</value></data>
   <data name="ContractVersion" xml:space="preserve"><value>ARSS Contract {0}</value></data>
   <data name="ApplicationVersion" xml:space="preserve"><value>Verze aplikace {0}</value></data>
+  <data name="RssManagerTitle" xml:space="preserve"><value>Správa RSS kanálů</value></data>
+  <data name="PodcastManagerTitle" xml:space="preserve"><value>Správa podcastů</value></data>
+  <data name="CurrentSubscriptionsHeader.Text" xml:space="preserve"><value>Aktuální odběry</value></data>
+  <data name="SubscriptionFilterBox.Header" xml:space="preserve"><value>Filtrovat aktuální odběry</value></data>
+  <data name="SubscriptionFilterBox.PlaceholderText" xml:space="preserve"><value>Zadejte část názvu nebo adresy</value></data>
+  <data name="ManagedSubscriptionList.AutomationProperties.Name" xml:space="preserve"><value>Aktuální odběry</value></data>
+  <data name="AddManualSubscriptionButton.Content" xml:space="preserve"><value>Přidat ručně</value></data>
+  <data name="RenameSubscriptionButton.Content" xml:space="preserve"><value>Přejmenovat</value></data>
+  <data name="RemoveSubscriptionButton.Content" xml:space="preserve"><value>Odstranit</value></data>
+  <data name="ImportOpmlButton.Content" xml:space="preserve"><value>Importovat OPML</value></data>
+  <data name="ExportOpmlButton.Content" xml:space="preserve"><value>Exportovat OPML</value></data>
+  <data name="RssDirectoryHeader" xml:space="preserve"><value>Najít RSS kanál ve vestavěném katalogu</value></data>
+  <data name="PodcastDirectoryHeader" xml:space="preserve"><value>Najít podcast ve veřejných katalozích</value></data>
+  <data name="RssDirectoryNote" xml:space="preserve"><value>Katalog doporučených RSS kanálů se prohledává pouze v tomto počítači.</value></data>
+  <data name="PodcastDirectoryNote" xml:space="preserve"><value>Hledaný výraz se odešle službám Podcast Index a regionálnímu katalogu Apple Podcasts. U víceslovného výrazu odešle ARSS službě Apple také omezený počet kratších variant. Každý vybraný feed se před přidáním ověří.</value></data>
+  <data name="DirectoryQueryBox.Header" xml:space="preserve"><value>Hledaný výraz</value></data>
+  <data name="DirectoryQueryBox.PlaceholderText" xml:space="preserve"><value>Zadejte název kanálu nebo podcastu</value></data>
+  <data name="SearchDirectoryButton.Content" xml:space="preserve"><value>Hledat</value></data>
+  <data name="AddDirectoryResultButton.Content" xml:space="preserve"><value>Přidat vybraný výsledek</value></data>
+  <data name="DirectoryResultList.AutomationProperties.Name" xml:space="preserve"><value>Výsledky hledání v katalogu</value></data>
+  <data name="OptionalFeedTitleLabel" xml:space="preserve"><value>Název (nepovinný)</value></data>
+  <data name="InvalidFeedAddress" xml:space="preserve"><value>Zadejte úplnou HTTP nebo HTTPS adresu feedu bez uživatelského jména a hesla.</value></data>
+  <data name="RenameSubscriptionDialogTitle" xml:space="preserve"><value>Přejmenovat odběr</value></data>
+  <data name="Rename" xml:space="preserve"><value>Přejmenovat</value></data>
+  <data name="InvalidSubscriptionTitle" xml:space="preserve"><value>Název odběru nesmí být prázdný.</value></data>
+  <data name="RemoveSubscriptionDialogTitle" xml:space="preserve"><value>Odstranit odběr</value></data>
+  <data name="RemoveSubscriptionQuestion" xml:space="preserve"><value>Odstranit {0}?</value></data>
+  <data name="Remove" xml:space="preserve"><value>Odstranit</value></data>
+  <data name="LoadingSubscriptions" xml:space="preserve"><value>Načítám odběry…</value></data>
+  <data name="LoadedSubscriptions" xml:space="preserve"><value>Počet dostupných odběrů: {0}.</value></data>
+  <data name="FilteredSubscriptions" xml:space="preserve"><value>Zobrazených odběrů: {0}.</value></data>
+  <data name="SubscriptionLoadFailed" xml:space="preserve"><value>Odběry se nepodařilo načíst: {0}</value></data>
+  <data name="SubscriptionRenamed" xml:space="preserve"><value>Odběr {0} byl přejmenován.</value></data>
+  <data name="SubscriptionRemovedNamed" xml:space="preserve"><value>Odběr {0} byl odstraněn.</value></data>
+  <data name="SubscriptionSaveFailed" xml:space="preserve"><value>Změnu se nepodařilo uložit: {0}</value></data>
+  <data name="EnterDirectoryQuery" xml:space="preserve"><value>Nejprve zadejte hledaný výraz.</value></data>
+  <data name="SearchingDirectory" xml:space="preserve"><value>Hledám {0}…</value></data>
+  <data name="NoDirectoryResults" xml:space="preserve"><value>Nebyly nalezeny žádné odpovídající feedy.</value></data>
+  <data name="DirectoryResultsFound" xml:space="preserve"><value>Nalezeno odpovídajících feedů: {0}.</value></data>
+  <data name="DirectorySearchFailed" xml:space="preserve"><value>V katalogu se nepodařilo vyhledat: {0}</value></data>
+  <data name="NoDirectorySelection" xml:space="preserve"><value>Nejprve vyberte výsledek z katalogu.</value></data>
+  <data name="SubscriptionAlreadyExists" xml:space="preserve"><value>Tento feed už odebíráte.</value></data>
+  <data name="ValidatingFeed" xml:space="preserve"><value>Kontroluji feed na serveru {0}…</value></data>
+  <data name="FeedValidationFailed" xml:space="preserve"><value>Feed se nepodařilo přidat: {0}</value></data>
+  <data name="SubscriptionAdded" xml:space="preserve"><value>Odběr {0} byl přidán.</value></data>
+  <data name="ImportingOpml" xml:space="preserve"><value>Importuji OPML…</value></data>
+  <data name="NoNewOpmlSubscriptions" xml:space="preserve"><value>Soubor OPML neobsahuje žádné nové platné odběry.</value></data>
+  <data name="OpmlImported" xml:space="preserve"><value>Importováno odběrů: {0}.</value></data>
+  <data name="OpmlImportFailed" xml:space="preserve"><value>Soubor OPML se nepodařilo importovat: {0}</value></data>
+  <data name="OpmlFileType" xml:space="preserve"><value>Dokument OPML</value></data>
+  <data name="ExportingOpml" xml:space="preserve"><value>Exportuji OPML…</value></data>
+  <data name="OpmlExported" xml:space="preserve"><value>Odběry byly exportovány do souboru {0}.</value></data>
+  <data name="OpmlExportIncomplete" xml:space="preserve"><value>Systému Windows se nepodařilo dokončit aktualizaci exportovaného souboru.</value></data>
+  <data name="OpmlExportFailed" xml:space="preserve"><value>Odběry se nepodařilo exportovat: {0}</value></data>
+  <data name="NotificationRssDetailTitle" xml:space="preserve"><value>Nový článek RSS</value></data>
+  <data name="NotificationRssDetailBody" xml:space="preserve"><value>Nový článek je připravený k otevření.</value></data>
+  <data name="NotificationPodcastDetailTitle" xml:space="preserve"><value>Nová epizoda podcastu</value></data>
+  <data name="NotificationPodcastDetailBody" xml:space="preserve"><value>Nová epizoda je připravená k přehrání.</value></data>
+  <data name="NotificationRssSummaryTitle" xml:space="preserve"><value>Nové články RSS</value></data>
+  <data name="NotificationRssSummaryBody" xml:space="preserve"><value>Celkem nových článků: {0}.</value></data>
+  <data name="NotificationPodcastSummaryTitle" xml:space="preserve"><value>Nové podcastové epizody</value></data>
+  <data name="NotificationPodcastSummaryBody" xml:space="preserve"><value>Celkem nových epizod: {0}.</value></data>
+  <data name="NotificationEpisodeUnavailable" xml:space="preserve"><value>Tato epizoda už v podcastovém kanálu není dostupná.</value></data>
+  <data name="NotificationsEnabled" xml:space="preserve"><value>Systémová oznámení jsou povolena. Automatické kontroly se řídí samostatnými intervaly RSS a podcastů; kontroly po zavření lze zapnout zvlášť.</value></data>
+  <data name="NotificationsDisabled" xml:space="preserve"><value>Systémová oznámení jsou ve Windows vypnutá nebo nejsou pro ARSS dostupná. Automatické kontroly do jejich povolení nestahují feedy.</value></data>
+  <data name="NotificationsUnsupported" xml:space="preserve"><value>Tato verze Windows systémová oznámení ARSS nepodporuje. Automatické kontroly proto nestahují feedy.</value></data>
+  <data name="NotificationSettingsButton.Content" xml:space="preserve"><value>Otevřít nastavení oznámení ve Windows</value></data>
+  <data name="NotificationSettingsButton.AutomationProperties.Name" xml:space="preserve"><value>Otevřít nastavení oznámení ve Windows</value></data>
+  <data name="MonitoringRefreshFailed" xml:space="preserve"><value>Interval byl uložen, ale automatické kontroly se nepodařilo restartovat. Po novém spuštění ARSS se uložené nastavení použije.</value></data>
+  <data name="NotificationUnavailableTitle" xml:space="preserve"><value>Oznámení už není dostupné</value></data>
+  <data name="NotificationUnavailableBody" xml:space="preserve"><value>Položku z tohoto oznámení se nepodařilo bezpečně dohledat. Otevřete příslušný kanál a načtěte jej znovu.</value></data>
+  <data name="NotificationRssOpenFailedTitle" xml:space="preserve"><value>Článek se nepodařilo otevřít</value></data>
+  <data name="NotificationRssOpenFailedBody" xml:space="preserve"><value>Výchozí webový prohlížeč článek z oznámení neotevřel. Otevřete jej z RSS kanálu v ARSS.</value></data>
+  <data name="MonitoringStartFailedTitle" xml:space="preserve"><value>Automatická kontrola se nespustila</value></data>
+  <data name="MonitoringStartFailedBody" xml:space="preserve"><value>Automatické kontroly se nepodařilo spustit. Uložené intervaly zůstanou zachované; zkuste ARSS spustit znovu.</value></data>
+  <data name="BackgroundStatusDisabled" xml:space="preserve"><value>Kontroly po zavření ARSS jsou vypnuté. Automatické kontroly běží pouze při otevřené čtečce.</value></data>
+  <data name="BackgroundStatusInstalledOnly" xml:space="preserve"><value>Kontroly po zavření ARSS jsou dostupné jen v nainstalované aplikaci, nikoli ve vývojovém sestavení.</value></data>
+  <data name="BackgroundStatusEnabled" xml:space="preserve"><value>Kontroly po zavření ARSS jsou zapnuté pro zdroje s automatickým intervalem. Počítač musí být vzhůru, připojený k internetu a uživatel přihlášený. Windows může kontroly odložit.</value></data>
+  <data name="BackgroundStatusManual" xml:space="preserve"><value>Oba typy zdrojů mají ruční kontrolu. Žádná úloha na pozadí není naplánovaná.</value></data>
+  <data name="BackgroundStatusFailed" xml:space="preserve"><value>Registraci úloh na pozadí se nepodařilo aktualizovat. Zkontrolujte intervaly a zkuste to znovu. ARSS nezměnila zabezpečení Windows.</value></data>
+  <data name="FeedParityFilter.Header" xml:space="preserve"><value>Filtrovat kanály</value></data>
+  <data name="FeedParityFilter.AutomationProperties.Name" xml:space="preserve"><value>Filtrovat kanály podle názvu nebo adresy</value></data>
+  <data name="FeedParitySetDefault.Content" xml:space="preserve"><value>Nastavit jako výchozí RSS kanál</value></data>
+  <data name="FeedParityOpenDefault.Content" xml:space="preserve"><value>Otevřít výchozí RSS kanál</value></data>
+  <data name="FeedParityCopyUrl.Content" xml:space="preserve"><value>Kopírovat adresu kanálu</value></data>
+  <data name="FeedParityOpenUrl.Content" xml:space="preserve"><value>Otevřít adresu kanálu</value></data>
+  <data name="FeedParitySetDefaultLabel" xml:space="preserve"><value>Nastavit jako výchozí RSS kanál</value></data>
+  <data name="FeedParityCopyUrlLabel" xml:space="preserve"><value>Kopírovat adresu kanálu</value></data>
+  <data name="FeedParityOpenUrlLabel" xml:space="preserve"><value>Otevřít adresu kanálu</value></data>
+  <data name="FeedParityDefaultMarker" xml:space="preserve"><value>výchozí RSS kanál</value></data>
+  <data name="FeedParityDefaultSet" xml:space="preserve"><value>Výchozí RSS kanál: {0}</value></data>
+  <data name="FeedParityNoDefault" xml:space="preserve"><value>Není nastaven výchozí RSS kanál. Vyberte kanál a zvolte Nastavit jako výchozí RSS kanál.</value></data>
+  <data name="FeedParityUrlCopied" xml:space="preserve"><value>Adresa kanálu byla zkopírována.</value></data>
+  <data name="FeedParityCopyFailed" xml:space="preserve"><value>Adresu se nepodařilo zkopírovat.</value></data>
+  <data name="PlayerParitySeekBack.Content" xml:space="preserve"><value>Zpět o 15 sekund</value></data>
+  <data name="PlayerParitySeekForward.Content" xml:space="preserve"><value>Vpřed o 30 sekund</value></data>
+  <data name="PlayerParityRate.Header" xml:space="preserve"><value>Rychlost přehrávání</value></data>
+  <data name="PlayerParityRate.AutomationProperties.Name" xml:space="preserve"><value>Rychlost přehrávání podcastu</value></data>
+  <data name="PlayerParityRateFailed" xml:space="preserve"><value>Tato epizoda nepodporuje zvolenou rychlost přehrávání.</value></data>
+  <data name="PlayerParitySeekUnavailable" xml:space="preserve"><value>Posun v této epizodě není dostupný.</value></data>
+  <data name="PlayerParitySeekFailed" xml:space="preserve"><value>Pozici přehrávání se nepodařilo změnit.</value></data>
+  <data name="GuideParityStationSearch.Header" xml:space="preserve"><value>Hledat stanici</value></data>
+  <data name="GuideParityStationSearch.PlaceholderText" xml:space="preserve"><value>Název stanice nebo jeho část</value></data>
+  <data name="GuideParityStationSearch.AutomationProperties.Name" xml:space="preserve"><value>Hledat televizní nebo rozhlasovou stanici</value></data>
+  <data name="GuideParityStationCount" xml:space="preserve"><value>Počet odpovídajících stanic: {0}</value></data>
+  <data name="GuideParityNoStations" xml:space="preserve"><value>Žádná stanice neodpovídá hledání. Změňte nebo vymažte hledaný text.</value></data>
+  <data name="GuideParityNoPrograms" xml:space="preserve"><value>Pro stanici {0} na den {1} nejsou dostupné žádné pořady.</value></data>
+  <data name="GuideParityNow" xml:space="preserve"><value>Právě se vysílá</value></data>
+  <data name="GuideParityAdYes" xml:space="preserve"><value>Komentář pro nevidomé je k dispozici</value></data>
+  <data name="GuideParityAdNo" xml:space="preserve"><value>Bez komentáře pro nevidomé</value></data>
+  <data name="GuideParityAdUnknown" xml:space="preserve"><value>Dostupnost komentáře pro nevidomé není známa</value></data>
+  <data name="FeedParityPodcastFilter.Header" xml:space="preserve"><value>Filtrovat podcasty</value></data>
+  <data name="FeedParityPodcastFilter.AutomationProperties.Name" xml:space="preserve"><value>Filtrovat podcasty podle názvu nebo adresy</value></data>
+  <data name="PreferencesLanguage.Header" xml:space="preserve"><value>Jazyk aplikace</value></data>
+  <data name="PreferencesLanguage.AutomationProperties.Name" xml:space="preserve"><value>Jazyk aplikace</value></data>
+  <data name="PreferencesLanguage_system" xml:space="preserve"><value>Podle Windows</value></data>
+  <data name="PreferencesLanguage_cs" xml:space="preserve"><value>Čeština</value></data>
+  <data name="PreferencesLanguage_en" xml:space="preserve"><value>English</value></data>
+  <data name="PreferencesLanguageRestart" xml:space="preserve"><value>Jazyk byl uložen. Pro změnu jazyka zavřete a znovu spusťte ARSS.</value></data>
+  <data name="PreferencesFilterBeforeList.Content" xml:space="preserve"><value>Vyhledávací filtr před seznamem</value></data>
+  <data name="PreferencesBackgroundChecks.Content" xml:space="preserve"><value>Kontrolovat nové položky i po zavření ARSS</value></data>
+  <data name="PreferencesBackgroundInfo.Text" xml:space="preserve"><value>Volitelně vytvoří úlohy pro váš účet ve Windows. Použijí samostatné intervaly RSS a podcastů níže. Počítač musí být zapnutý a uživatel přihlášený; spánek ani vypnutí nelze obejít. Ruční interval příslušnou úlohu vypne.</value></data>
+  <data name="PreferencesArticleDates.Content" xml:space="preserve"><value>Zobrazovat datum článků RSS</value></data>
+  <data name="PreferencesEpisodeDates.Content" xml:space="preserve"><value>Zobrazovat datum podcastových epizod</value></data>
+  <data name="PreferencesRssSound.Header" xml:space="preserve"><value>Zvuk oznámení RSS</value></data>
+  <data name="PreferencesRssSound.AutomationProperties.Name" xml:space="preserve"><value>Zvuk oznámení RSS</value></data>
+  <data name="PreferencesPodcastSound.Header" xml:space="preserve"><value>Zvuk oznámení podcastů</value></data>
+  <data name="PreferencesPodcastSound.AutomationProperties.Name" xml:space="preserve"><value>Zvuk oznámení podcastů</value></data>
+  <data name="PreferencesSound_system" xml:space="preserve"><value>Výchozí oznámení Windows</value></data>
+  <data name="PreferencesSound_silent" xml:space="preserve"><value>Bez zvuku</value></data>
+  <data name="PreferencesSound_im" xml:space="preserve"><value>Windows – rychlá zpráva</value></data>
+  <data name="PreferencesSound_mail" xml:space="preserve"><value>Windows – pošta</value></data>
+  <data name="PreferencesSound_reminder" xml:space="preserve"><value>Windows – připomenutí</value></data>
+  <data name="PreferencesSound_sms" xml:space="preserve"><value>Windows – SMS</value></data>
+  <data name="PreferencesRssSoundPreview.Content" xml:space="preserve"><value>Vyzkoušet oznámení RSS</value></data>
+  <data name="PreferencesPodcastSoundPreview.Content" xml:space="preserve"><value>Vyzkoušet oznámení podcastu</value></data>
+  <data name="PreferencesSoundPreviewTitle" xml:space="preserve"><value>ARSS – zkouška oznámení</value></data>
+  <data name="PreferencesSoundPreviewBody" xml:space="preserve"><value>Ukázka zvoleného zvuku oznámení. Nastavení zvuků a režim Nerušit ve Windows mají přednost.</value></data>
+  <data name="PreferencesSoundPreviewSent" xml:space="preserve"><value>Zkušební oznámení bylo odesláno. Jeho zvuk řídí nastavení Windows včetně režimu Nerušit.</value></data>
+  <data name="PreferencesSoundPreviewUnavailable" xml:space="preserve"><value>Zkušební oznámení není dostupné. Zkontrolujte povolení oznámení ve Windows.</value></data>
+  <data name="GuideDetailButton.Content" xml:space="preserve"><value>Detail pořadu</value></data>
+  <data name="GuideProgramList.AutomationProperties.HelpText" xml:space="preserve"><value>Enter otevře detail vybraného pořadu. Šipky pouze vybírají pořad.</value></data>
+  <data name="GuideDetailStation" xml:space="preserve"><value>Stanice: {0}</value></data>
+  <data name="GuideDetailStart" xml:space="preserve"><value>Začátek: {0}</value></data>
+  <data name="GuideDetailEnd" xml:space="preserve"><value>Konec: {0}</value></data>
+  <data name="GuideDetailEndUnknown" xml:space="preserve"><value>Čas konce není znám.</value></data>
+  <data name="GuideDetailTimeZone" xml:space="preserve"><value>Časy jsou uvedeny v časovém pásmu Praha.</value></data>
+  <data name="GuideDetailInformation" xml:space="preserve"><value>Informace o pořadu</value></data>
+  <data name="GuideDetailOpenProgram" xml:space="preserve"><value>Otevřít stránku pořadu</value></data>
+  <data name="GuideDetailOpenArchive" xml:space="preserve"><value>Otevřít archiv pořadu</value></data>
+  <data name="GuideDetailBack" xml:space="preserve"><value>Zpět na program</value></data>
+  <data name="GuideDetailFailed" xml:space="preserve"><value>Detail pořadu se nepodařilo otevřít. Zkuste to znovu.</value></data>
+  <data name="VoiceBackgroundCheck.Content" xml:space="preserve"><value>Hlasové kontroly také po zavření ARSS</value></data>
+  <data name="VoiceBackgroundStatusDisabled" xml:space="preserve"><value>Po zavření ARSS jsou hlasové kontroly vypnuté.</value></data>
+  <data name="VoiceBackgroundStatusInstalledOnly" xml:space="preserve"><value>Hlasové kontroly po zavření lze zapnout v nainstalované aplikaci.</value></data>
+  <data name="VoiceBackgroundStatusEnabled" xml:space="preserve"><value>Samostatné hlasové kontroly po zavření ARSS jsou zapnuté.</value></data>
+  <data name="VoiceBackgroundStatusManual" xml:space="preserve"><value>Vyberte interval hlasové kontroly RSS nebo podcastů.</value></data>
+  <data name="VoiceBackgroundStatusFailed" xml:space="preserve"><value>Registrace hlasových kontrol selhala. Nastavení zkuste znovu uložit.</value></data>
+  <data name="VoiceSettingsInfo.Text" xml:space="preserve"><value>Hlasové kontroly mají vlastní intervaly a nepotřebují běžná oznámení. První načtení po zapnutí je tiché. Pak se čte jen název zdroje a nový titulek; nic se neotevírá. Hlas se odloží na uzamčené ploše, při prezentaci či celoobrazovkové aplikaci. Režim Nerušit ve Windows nemusí tento samostatný hlas ztišit.</value></data>
+  <data name="VoiceDefaultEngine" xml:space="preserve"><value>Výchozí systémový hlas Windows: {0}.</value></data>
+  <data name="VoiceUnavailable" xml:space="preserve"><value>Hlas není nyní dostupný. Ověřte systémový hlas a zvuk Windows; plocha musí být odemčená a mimo prezentaci či celou obrazovku.</value></data>
+  <data name="VoiceDisabled" xml:space="preserve"><value>Vypnuto</value></data>
+  <data name="RssVoiceIntervalCombo.Header" xml:space="preserve"><value>Samostatná hlasová kontrola RSS</value></data>
+  <data name="RssVoiceIntervalCombo.AutomationProperties.Name" xml:space="preserve"><value>Interval hlasové kontroly RSS</value></data>
+  <data name="PodcastVoiceIntervalCombo.Header" xml:space="preserve"><value>Samostatná hlasová kontrola podcastů</value></data>
+  <data name="PodcastVoiceIntervalCombo.AutomationProperties.Name" xml:space="preserve"><value>Interval hlasové kontroly podcastů</value></data>
+  <data name="RssVoicePreviewButton.Content" xml:space="preserve"><value>Vyzkoušet hlasové upozornění RSS</value></data>
+  <data name="PodcastVoicePreviewButton.Content" xml:space="preserve"><value>Vyzkoušet hlasové upozornění podcastu</value></data>
+  <data name="StopVoiceButton.Content" xml:space="preserve"><value>Zastavit hlasovou ukázku</value></data>
+  <data name="VoiceExamplePodcast" xml:space="preserve"><value>Ukázkový podcast</value></data>
+  <data name="VoiceExampleArticle" xml:space="preserve"><value>Toto je ukázka nového článku.</value></data>
+  <data name="VoiceExampleEpisode" xml:space="preserve"><value>Toto je ukázka nové epizody.</value></data>
+  <data name="VoiceSettingsSaved" xml:space="preserve"><value>Nastavení samostatných hlasových kontrol je uložené.</value></data>
+  <data name="VoicePreviewCompleted" xml:space="preserve"><value>Hlasová ukázka byla přečtena.</value></data>
+  <data name="VoicePreviewStopped" xml:space="preserve"><value>Hlasová ukázka byla zastavena.</value></data>
 </root>

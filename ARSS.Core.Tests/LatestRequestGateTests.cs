@@ -29,4 +29,21 @@ public sealed class LatestRequestGateTests
         Assert.True(request.Token.IsCancellationRequested);
         Assert.False(request.IsCurrent);
     }
+
+    [Fact]
+    public void CancelledLifetimeCanBeRestartedWithoutRevalidatingOldWork()
+    {
+        using var gate = new LatestRequestGate();
+        using var firstLifetime = gate.Begin();
+        using var firstOperation = CancellationTokenSource.CreateLinkedTokenSource(firstLifetime.Token);
+
+        gate.Cancel();
+        using var secondLifetime = gate.Begin();
+
+        Assert.True(firstLifetime.Token.IsCancellationRequested);
+        Assert.True(firstOperation.Token.IsCancellationRequested);
+        Assert.False(firstLifetime.IsCurrent);
+        Assert.False(secondLifetime.Token.IsCancellationRequested);
+        Assert.True(secondLifetime.IsCurrent);
+    }
 }

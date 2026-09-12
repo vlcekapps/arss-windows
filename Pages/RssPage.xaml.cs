@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using ARSS.Core.Feeds;
 using ARSS.Core.Infrastructure;
+using ARSS.Core.Monitoring;
 using ARSS.Services;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -13,17 +14,41 @@ public sealed partial class RssPage : Page
 {
     private readonly AppServices _services = AppServices.Current;
     private readonly LatestRequestGate _loadGate = new();
+    private Task _subscriptionsLoadTask = Task.CompletedTask;
+    private long _subscriptionsGeneration;
     private bool _loaded;
     private bool _busy;
 
     public RssPage()
     {
         InitializeComponent();
+        ListFocus.Configure(SubscriptionList);
+        ListFocus.Configure(ArticleList);
+        ListFocus.ConfigureBackNavigation(SubscriptionList, FocusPrimaryNavigation);
+        ListFocus.ConfigureBackNavigation(ArticleList, BackToSubscriptions);
+        Subscriptions.CollectionChanged += (_, _) => ApplyFeedFilter();
     }
 
     public ObservableCollection<SubscriptionView> Subscriptions { get; } = [];
 
     public ObservableCollection<FeedItemView> Articles { get; } = [];
+
+    internal async Task FocusInitialControlAsync()
+    {
+        if (!IsLoaded)
+        {
+            return;
+        }
+
+        var loading = _subscriptionsLoadTask;
+        var previousFocus = FocusManager.GetFocusedElement(XamlRoot);
+        await loading;
+        if (IsLoaded && ReferenceEquals(loading, _subscriptionsLoadTask) &&
+            ReferenceEquals(previousFocus, FocusManager.GetFocusedElement(XamlRoot)))
+        {
+            ListFocus.SelectedOrFirst(SubscriptionList);
+        }
+    }
 
     private async void Page_Loaded(object sender, RoutedEventArgs e)
     {
@@ -32,14 +57,54 @@ public sealed partial class RssPage : Page
             return;
         }
 
-        _loaded = true;
-        foreach (var subscription in (await _services.LoadSubscriptionsWithDefaultsAsync()).Where(item => item.Kind == SubscriptionKind.Rss))
+        _subscriptionsLoadTask = LoadSubscriptionsAsync();
+        await _subscriptionsLoadTask;
+    }
+
+    private async Task LoadSubscriptionsAsync()
+    {
+        if (_loaded)
         {
-            Subscriptions.Add(new SubscriptionView(subscription));
+            return;
+        }
+
+        _loaded = true;
+        ConfigureFilterOrder();
+        var generation = ++_subscriptionsGeneration;
+        try
+        {
+            var subscriptions = await _services.LoadSubscriptionsWithDefaultsAsync();
+            if (!IsLoaded || generation != _subscriptionsGeneration)
+            {
+                return;
+            }
+
+            Subscriptions.Clear();
+            foreach (var subscription in subscriptions.Where(item => item.Kind == SubscriptionKind.Rss))
+            {
+                Subscriptions.Add(CreateSubscriptionView(subscription));
+            }
+            ReconcileDefaultFeed();
+            SelectDefaultFeedIfVisible();
+        }
+        catch (Exception error)
+        {
+            if (!IsLoaded || generation != _subscriptionsGeneration)
+            {
+                return;
+            }
+
+            _loaded = false;
+            StatusText.Text = Strings.Format("SubscriptionLoadFailed", error.Message);
         }
     }
 
-    private void Page_Unloaded(object sender, RoutedEventArgs e) => CancelPendingLoad();
+    private void Page_Unloaded(object sender, RoutedEventArgs e)
+    {
+        ++_subscriptionsGeneration;
+        _loaded = false;
+        CancelPendingLoad();
+    }
 
     private async void AddButton_Click(object sender, RoutedEventArgs e)
     {
@@ -65,10 +130,22 @@ public sealed partial class RssPage : Page
         try
         {
             var subscription = FeedSubscription.Create(title.Text, url.Text, SubscriptionKind.Rss);
-            var view = new SubscriptionView(subscription);
+            var view = CreateSubscriptionView(subscription);
             Subscriptions.Add(view);
-            await SaveAsync();
+            try
+            {
+                await SaveAsync();
+            }
+            catch (Exception error)
+            {
+                Subscriptions.Remove(view);
+                StatusText.Text = Strings.Format("SubscriptionSaveFailed", error.Message);
+                return;
+            }
+
+            FeedFilterBox.Text = string.Empty;
             SubscriptionList.SelectedItem = view;
+            ListFocus.SelectedOrFirst(SubscriptionList);
         }
         catch (ArgumentException)
         {
@@ -85,24 +162,43 @@ public sealed partial class RssPage : Page
         }
 
         CancelPendingLoad();
+        var originalIndex = Subscriptions.IndexOf(selected);
         Subscriptions.Remove(selected);
+        try
+        {
+            await SaveAsync();
+        }
+        catch (Exception error)
+        {
+            Subscriptions.Insert(originalIndex, selected);
+            SubscriptionList.SelectedItem = selected;
+            StatusText.Text = Strings.Format("SubscriptionSaveFailed", error.Message);
+            return;
+        }
+
         Articles.Clear();
         BackButton.Visibility = Visibility.Collapsed;
-        await SaveAsync();
         StatusText.Text = Strings.Get("SubscriptionRemoved");
+        ReconcileDefaultFeed();
+        ListFocus.SelectedOrFirst(SubscriptionList);
     }
 
     private async void RefreshButton_Click(object sender, RoutedEventArgs e) => await LoadSelectedAsync();
 
-    private async void SubscriptionList_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    private void SubscriptionList_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (SubscriptionList.SelectedItem is SubscriptionView)
+        // Arrow keys and restored focus change selection, not the opened feed.
+        CancelPendingLoad();
+    }
+
+    private async void SubscriptionList_ItemClick(object sender, ItemClickEventArgs e)
+    {
+        if (e.ClickedItem is SubscriptionView selected)
         {
+            // Native ItemClick precedes SelectionChanged. Use the clicked row,
+            // not the previous selection, and finish selection before loading.
+            SubscriptionList.SelectedItem = selected;
             await LoadSelectedAsync();
-        }
-        else
-        {
-            CancelPendingLoad();
         }
     }
 
@@ -127,17 +223,21 @@ public sealed partial class RssPage : Page
             }
 
             Articles.Clear();
+            var showDates = _services.SettingsStore.Load().ShowArticleDates;
             foreach (var item in feed.Items)
             {
-                Articles.Add(new FeedItemView(item));
+                Articles.Add(new FeedItemView(item, showDates));
+            }
+
+            await RecordManualCheckpointBestEffortAsync(selected.Url, feed, request.Token);
+            if (!request.IsCurrent || !IsLoaded || !ReferenceEquals(SubscriptionList.SelectedItem, selectedView))
+            {
+                return;
             }
 
             BackButton.Visibility = Visibility.Visible;
             StatusText.Text = Strings.Format("LoadedItems", Articles.Count, feed.Title.Length > 0 ? feed.Title : selected.Title);
-            if (Articles.Count > 0)
-            {
-                ArticleList.Focus(FocusState.Programmatic);
-            }
+            ListFocus.SelectedOrFirst(ArticleList);
         }
         catch (OperationCanceledException) when (request.Token.IsCancellationRequested)
         {
@@ -148,6 +248,7 @@ public sealed partial class RssPage : Page
             if (request.IsCurrent)
             {
                 StatusText.Text = Strings.Format("FeedLoadFailed", error.Message);
+                SubscriptionList.Focus(FocusState.Programmatic);
             }
         }
         finally
@@ -174,15 +275,6 @@ public sealed partial class RssPage : Page
         }
     }
 
-    private async void ArticleList_KeyDown(object sender, KeyRoutedEventArgs e)
-    {
-        if (e.Key == VirtualKey.Enter && ArticleList.SelectedItem is FeedItemView item)
-        {
-            e.Handled = true;
-            await OpenArticleAsync(item);
-        }
-    }
-
     private void SubscriptionList_KeyDown(object sender, KeyRoutedEventArgs e)
     {
         if (e.Key == VirtualKey.Delete)
@@ -195,16 +287,63 @@ public sealed partial class RssPage : Page
     private async Task OpenArticleAsync(FeedItemView item)
     {
         StatusText.Text = Strings.Get("OpeningBrowser");
-        await Launcher.LaunchUriAsync(item.Item.Url);
+        try
+        {
+            if (!await Launcher.LaunchUriAsync(item.Item.Url))
+            {
+                StatusText.Text = Strings.Get("BrowserOpenFailed");
+            }
+        }
+        catch
+        {
+            StatusText.Text = Strings.Get("BrowserOpenFailed");
+        }
     }
 
-    private void BackButton_Click(object sender, RoutedEventArgs e)
+    private async Task RecordManualCheckpointBestEffortAsync(
+        Uri feedUrl,
+        ParsedFeed feed,
+        CancellationToken cancellationToken)
+    {
+        try
+        {
+            await _services.FeedMonitor.RecordManualCheckpointAsync(
+                MonitorKind.Rss,
+                feedUrl,
+                feed,
+                cancellationToken);
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+            throw;
+        }
+        catch (Exception error) when (
+            error is IOException or UnauthorizedAccessException or InvalidDataException)
+        {
+            // Displaying a successfully downloaded feed remains useful. A later
+            // successful monitor pass will safely establish the checkpoint.
+        }
+    }
+
+    private void BackButton_Click(object sender, RoutedEventArgs e) => BackToSubscriptions();
+
+    private void BackToSubscriptions()
     {
         CancelPendingLoad();
         Articles.Clear();
-        SubscriptionList.SelectedItem = null;
         BackButton.Visibility = Visibility.Collapsed;
-        SubscriptionList.Focus(FocusState.Programmatic);
+        StatusText.Text = string.Empty;
+        ListFocus.SelectedOrFirst(SubscriptionList);
+    }
+
+    private void FocusPrimaryNavigation()
+    {
+        // A feed completing after this key must not pull focus into articles.
+        CancelPendingLoad();
+        if (((App)Application.Current).MainWindow is MainWindow window)
+        {
+            window.FocusPrimaryNavigation();
+        }
     }
 
     private void CancelPendingLoad()
@@ -222,16 +361,18 @@ public sealed partial class RssPage : Page
         AddButton.IsEnabled = !value;
         RemoveButton.IsEnabled = !value;
         RefreshButton.IsEnabled = !value;
+        SetDefaultButton.IsEnabled = !value;
+        OpenDefaultButton.IsEnabled = !value;
     }
 }
 
-public sealed class FeedItemView
+public sealed class FeedItemView : IAccessibleListItem
 {
-    public FeedItemView(FeedItem item)
+    public FeedItemView(FeedItem item, bool showDate = true)
     {
         Item = item;
         Title = item.Title.Length > 0 ? item.Title : item.Url.AbsoluteUri;
-        Published = item.PublishedText ?? string.Empty;
+        Published = FeedPresentationPolicy.Details(item, showDate, includeDuration: false);
         AccessibleName = string.IsNullOrEmpty(Published) ? Title : $"{Title}, {Published}";
     }
 
@@ -242,4 +383,6 @@ public sealed class FeedItemView
     public string Published { get; }
 
     public string AccessibleName { get; }
+
+    public override string ToString() => AccessibleName;
 }

@@ -40,7 +40,7 @@ foreach ($entry in $cases.GetEnumerator()) {
         "-p:Configuration=Release"
         "-p:Platform=$($entry.Key)"
         "-p:PublishProfile=__clean_checkout_has_no_profile__"
-        "-getProperty:Platform,RuntimeIdentifier,SelfContained,PublishTrimmed"
+        "-getProperty:Platform,RuntimeIdentifier,SelfContained,PublishTrimmed,WindowsPackageType,WindowsAppSDKSelfContained,EnableWinAppRunSupport"
     )
 
     $evaluations = [ordered]@{
@@ -70,7 +70,12 @@ foreach ($entry in $cases.GetEnumerator()) {
         if ($properties.PublishTrimmed -ine "false") {
             throw "Expected PublishTrimmed=false, got $($properties.PublishTrimmed)."
         }
+        if ($properties.WindowsPackageType -ine "None" -or
+            $properties.WindowsAppSDKSelfContained -ine "true" -or
+            $properties.EnableWinAppRunSupport -ine "false") {
+            throw "Inno Setup requires an unpackaged, self-contained Windows App SDK build without temporary package registration."
+        }
 
-        Write-Host "Verified $($entry.Key) $($evaluation.Key): RID=$($entry.Value), SelfContained=true, PublishTrimmed=false"
+        Write-Host "Verified $($entry.Key) $($evaluation.Key): RID=$($entry.Value), unpackaged, .NET + Windows App SDK self-contained, PublishTrimmed=false"
     }
 }

@@ -23,6 +23,8 @@
   <data name="RssArticlesHeader.Text" xml:space="preserve"><value>Articles</value></data>
   <data name="RssSubscriptionList.AutomationProperties.Name" xml:space="preserve"><value>RSS channels</value></data>
   <data name="RssArticleList.AutomationProperties.Name" xml:space="preserve"><value>Articles in the selected RSS channel</value></data>
+  <data name="RssSubscriptionList.AutomationProperties.HelpText" xml:space="preserve"><value>Press Backspace to focus the main section menu.</value></data>
+  <data name="RssArticleList.AutomationProperties.HelpText" xml:space="preserve"><value>Press Backspace to return to the RSS channel list.</value></data>
   <data name="AddRssButton.Content" xml:space="preserve"><value>Add channel</value></data>
   <data name="RemoveRssButton.Content" xml:space="preserve"><value>Remove</value></data>
   <data name="RefreshRssButton.Content" xml:space="preserve"><value>Refresh</value></data>
@@ -32,6 +34,8 @@
   <data name="PodcastEpisodesHeader.Text" xml:space="preserve"><value>Episodes</value></data>
   <data name="PodcastSubscriptionList.AutomationProperties.Name" xml:space="preserve"><value>Podcast subscriptions</value></data>
   <data name="PodcastEpisodeList.AutomationProperties.Name" xml:space="preserve"><value>Episodes in the selected podcast</value></data>
+  <data name="PodcastSubscriptionList.AutomationProperties.HelpText" xml:space="preserve"><value>Press Backspace to focus the main section menu.</value></data>
+  <data name="PodcastEpisodeList.AutomationProperties.HelpText" xml:space="preserve"><value>Press Backspace to return to the podcast list.</value></data>
   <data name="AddPodcastButton.Content" xml:space="preserve"><value>Add podcast</value></data>
   <data name="RemovePodcastButton.Content" xml:space="preserve"><value>Remove</value></data>
   <data name="RefreshPodcastButton.Content" xml:space="preserve"><value>Refresh</value></data>
@@ -52,11 +56,34 @@
   <data name="GuideProgramList.AutomationProperties.Name" xml:space="preserve"><value>Programmes for the selected station and date</value></data>
   <data name="SettingsPageTitle.Text" xml:space="preserve"><value>Settings</value></data>
   <data name="CommonSettingsHeader.Text" xml:space="preserve"><value>Common settings</value></data>
-  <data name="LanguageInfo.Text" xml:space="preserve"><value>ARSS follows the Windows display language. Czech and English are available.</value></data>
+  <data name="LanguageInfo.Text" xml:space="preserve"><value>Choose Czech, English, or the Windows language. Language changes take effect after restarting ARSS.</value></data>
+  <data name="SettingsStatus.AutomationProperties.Name" xml:space="preserve"><value>Settings save status</value></data>
+  <data name="SettingsSaveFailed" xml:space="preserve"><value>The settings could not be saved.</value></data>
   <data name="RssSettingsHeader.Text" xml:space="preserve"><value>RSS</value></data>
-  <data name="RssSettingsInfo.Text" xml:space="preserve"><value>Manage channels directly on the RSS page. Articles always open in your default web browser.</value></data>
+  <data name="RssSettingsInfo.Text" xml:space="preserve"><value>Use the subscription manager to add channels manually or from the built-in directory. Articles always open in your default web browser.</value></data>
+  <data name="RssCheckIntervalCombo.Header" xml:space="preserve"><value>RSS check interval</value></data>
+  <data name="RssCheckIntervalCombo.AutomationProperties.Name" xml:space="preserve"><value>RSS check interval</value></data>
+  <data name="RssCheckIntervalCombo.AutomationProperties.HelpText" xml:space="preserve"><value>Choose how often ARSS should check for new articles.</value></data>
+  <data name="RssCheckIntervalInfo.Text" xml:space="preserve"><value>In Manual mode, new articles load when you open an RSS channel. Checking after closing requires enabling the common background setting.</value></data>
+  <data name="ManageRssButton.Content" xml:space="preserve"><value>Manage RSS channels</value></data>
   <data name="PodcastSettingsHeader.Text" xml:space="preserve"><value>Podcasts</value></data>
-  <data name="PodcastSettingsInfo.Text" xml:space="preserve"><value>Manage subscriptions on the Podcasts page. Episodes play in the built-in accessible player.</value></data>
+  <data name="PodcastSettingsInfo.Text" xml:space="preserve"><value>Use the subscription manager to add podcasts manually or search public podcast directories. Episodes play in the built-in accessible player.</value></data>
+  <data name="PodcastCheckIntervalCombo.Header" xml:space="preserve"><value>Podcast check interval</value></data>
+  <data name="PodcastCheckIntervalCombo.AutomationProperties.Name" xml:space="preserve"><value>Podcast check interval</value></data>
+  <data name="PodcastCheckIntervalCombo.AutomationProperties.HelpText" xml:space="preserve"><value>Choose how often ARSS should check for new podcast episodes.</value></data>
+  <data name="PodcastCheckIntervalInfo.Text" xml:space="preserve"><value>In Manual mode, new episodes load when you open a podcast. Checking after closing requires enabling the common background setting.</value></data>
+  <data name="ManagePodcastsButton.Content" xml:space="preserve"><value>Manage podcasts</value></data>
+  <data name="CheckIntervalManual" xml:space="preserve"><value>Manually</value></data>
+  <data name="CheckIntervalEveryMinute" xml:space="preserve"><value>Every minute</value></data>
+  <data name="CheckIntervalEvery5Minutes" xml:space="preserve"><value>Every 5 minutes</value></data>
+  <data name="CheckIntervalEvery10Minutes" xml:space="preserve"><value>Every 10 minutes</value></data>
+  <data name="CheckIntervalEvery15Minutes" xml:space="preserve"><value>Every 15 minutes</value></data>
+  <data name="CheckIntervalEvery30Minutes" xml:space="preserve"><value>Every 30 minutes</value></data>
+  <data name="CheckIntervalEvery45Minutes" xml:space="preserve"><value>Every 45 minutes</value></data>
+  <data name="CheckIntervalEveryHour" xml:space="preserve"><value>Every hour</value></data>
+  <data name="CheckIntervalEvery3Hours" xml:space="preserve"><value>Every 3 hours</value></data>
+  <data name="CheckIntervalEvery6Hours" xml:space="preserve"><value>Every 6 hours</value></data>
+  <data name="CheckIntervalEvery12Hours" xml:space="preserve"><value>Every 12 hours</value></data>
   <data name="AboutSettingsHeader.Text" xml:space="preserve"><value>About the application</value></data>
   <data name="AboutPageTitle.Text" xml:space="preserve"><value>About ARSS</value></data>
   <data name="AboutDescription.Text" xml:space="preserve"><value>ARSS is an accessible feed reader for RSS, podcasts, television and radio schedules.</value></data>
@@ -75,8 +102,11 @@
   <data name="NoSelection" xml:space="preserve"><value>Select a subscription first.</value></data>
   <data name="SubscriptionRemoved" xml:space="preserve"><value>Subscription removed.</value></data>
   <data name="OpeningBrowser" xml:space="preserve"><value>Opening the article in the default browser.</value></data>
+  <data name="BrowserOpenFailed" xml:space="preserve"><value>The article could not be opened in the default web browser.</value></data>
   <data name="NoPlayableMedia" xml:space="preserve"><value>This episode has no supported audio enclosure.</value></data>
+  <data name="OpeningEpisode" xml:space="preserve"><value>Opening {0}.</value></data>
   <data name="PlayingEpisode" xml:space="preserve"><value>Playing {0}.</value></data>
+  <data name="PlaybackFailed" xml:space="preserve"><value>{0} could not be played.</value></data>
   <data name="LoadingGuide" xml:space="preserve"><value>Loading programme for {0}…</value></data>
   <data name="LoadedPrograms" xml:space="preserve"><value>Loaded {0} programmes for {1}.</value></data>
   <data name="GuideLoadFailed" xml:space="preserve"><value>The programme could not be loaded: {0}</value></data>
@@ -85,4 +115,179 @@
   <data name="NoDescription" xml:space="preserve"><value>No description</value></data>
   <data name="ContractVersion" xml:space="preserve"><value>ARSS Contract {0}</value></data>
   <data name="ApplicationVersion" xml:space="preserve"><value>Application version {0}</value></data>
+  <data name="RssManagerTitle" xml:space="preserve"><value>Manage RSS channels</value></data>
+  <data name="PodcastManagerTitle" xml:space="preserve"><value>Manage podcasts</value></data>
+  <data name="CurrentSubscriptionsHeader.Text" xml:space="preserve"><value>Current subscriptions</value></data>
+  <data name="SubscriptionFilterBox.Header" xml:space="preserve"><value>Filter current subscriptions</value></data>
+  <data name="SubscriptionFilterBox.PlaceholderText" xml:space="preserve"><value>Type part of a name or address</value></data>
+  <data name="ManagedSubscriptionList.AutomationProperties.Name" xml:space="preserve"><value>Current subscriptions</value></data>
+  <data name="AddManualSubscriptionButton.Content" xml:space="preserve"><value>Add manually</value></data>
+  <data name="RenameSubscriptionButton.Content" xml:space="preserve"><value>Rename</value></data>
+  <data name="RemoveSubscriptionButton.Content" xml:space="preserve"><value>Remove</value></data>
+  <data name="ImportOpmlButton.Content" xml:space="preserve"><value>Import OPML</value></data>
+  <data name="ExportOpmlButton.Content" xml:space="preserve"><value>Export OPML</value></data>
+  <data name="RssDirectoryHeader" xml:space="preserve"><value>Find an RSS channel in the built-in directory</value></data>
+  <data name="PodcastDirectoryHeader" xml:space="preserve"><value>Find a podcast in public directories</value></data>
+  <data name="RssDirectoryNote" xml:space="preserve"><value>The recommended RSS directory is searched only on this computer.</value></data>
+  <data name="PodcastDirectoryNote" xml:space="preserve"><value>Podcast searches are sent to Podcast Index and the regional Apple Podcasts directory. For a multi-word phrase, ARSS also sends Apple a limited number of shorter variants. Every selected feed is checked before it is added.</value></data>
+  <data name="DirectoryQueryBox.Header" xml:space="preserve"><value>Search phrase</value></data>
+  <data name="DirectoryQueryBox.PlaceholderText" xml:space="preserve"><value>Enter a channel or podcast name</value></data>
+  <data name="SearchDirectoryButton.Content" xml:space="preserve"><value>Search</value></data>
+  <data name="AddDirectoryResultButton.Content" xml:space="preserve"><value>Add selected result</value></data>
+  <data name="DirectoryResultList.AutomationProperties.Name" xml:space="preserve"><value>Directory search results</value></data>
+  <data name="OptionalFeedTitleLabel" xml:space="preserve"><value>Name (optional)</value></data>
+  <data name="InvalidFeedAddress" xml:space="preserve"><value>Enter an absolute HTTP or HTTPS feed address without a user name or password.</value></data>
+  <data name="RenameSubscriptionDialogTitle" xml:space="preserve"><value>Rename subscription</value></data>
+  <data name="Rename" xml:space="preserve"><value>Rename</value></data>
+  <data name="InvalidSubscriptionTitle" xml:space="preserve"><value>The subscription name must not be empty.</value></data>
+  <data name="RemoveSubscriptionDialogTitle" xml:space="preserve"><value>Remove subscription</value></data>
+  <data name="RemoveSubscriptionQuestion" xml:space="preserve"><value>Remove {0}?</value></data>
+  <data name="Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="LoadingSubscriptions" xml:space="preserve"><value>Loading subscriptions…</value></data>
+  <data name="LoadedSubscriptions" xml:space="preserve"><value>Subscriptions available: {0}.</value></data>
+  <data name="FilteredSubscriptions" xml:space="preserve"><value>Subscriptions shown: {0}.</value></data>
+  <data name="SubscriptionLoadFailed" xml:space="preserve"><value>Subscriptions could not be loaded: {0}</value></data>
+  <data name="SubscriptionRenamed" xml:space="preserve"><value>{0} was renamed.</value></data>
+  <data name="SubscriptionRemovedNamed" xml:space="preserve"><value>{0} was removed.</value></data>
+  <data name="SubscriptionSaveFailed" xml:space="preserve"><value>The change could not be saved: {0}</value></data>
+  <data name="EnterDirectoryQuery" xml:space="preserve"><value>Enter a search phrase first.</value></data>
+  <data name="SearchingDirectory" xml:space="preserve"><value>Searching for {0}…</value></data>
+  <data name="NoDirectoryResults" xml:space="preserve"><value>No matching feeds were found.</value></data>
+  <data name="DirectoryResultsFound" xml:space="preserve"><value>Matching feeds found: {0}.</value></data>
+  <data name="DirectorySearchFailed" xml:space="preserve"><value>The directory could not be searched: {0}</value></data>
+  <data name="NoDirectorySelection" xml:space="preserve"><value>Select a directory result first.</value></data>
+  <data name="SubscriptionAlreadyExists" xml:space="preserve"><value>This feed is already subscribed.</value></data>
+  <data name="ValidatingFeed" xml:space="preserve"><value>Checking the feed at {0}…</value></data>
+  <data name="FeedValidationFailed" xml:space="preserve"><value>The feed could not be added: {0}</value></data>
+  <data name="SubscriptionAdded" xml:space="preserve"><value>{0} was added.</value></data>
+  <data name="ImportingOpml" xml:space="preserve"><value>Importing OPML…</value></data>
+  <data name="NoNewOpmlSubscriptions" xml:space="preserve"><value>The OPML file contains no new valid subscriptions.</value></data>
+  <data name="OpmlImported" xml:space="preserve"><value>Subscriptions imported: {0}.</value></data>
+  <data name="OpmlImportFailed" xml:space="preserve"><value>The OPML file could not be imported: {0}</value></data>
+  <data name="OpmlFileType" xml:space="preserve"><value>OPML document</value></data>
+  <data name="ExportingOpml" xml:space="preserve"><value>Exporting OPML…</value></data>
+  <data name="OpmlExported" xml:space="preserve"><value>Subscriptions exported to {0}.</value></data>
+  <data name="OpmlExportIncomplete" xml:space="preserve"><value>Windows could not finish updating the exported file.</value></data>
+  <data name="OpmlExportFailed" xml:space="preserve"><value>Subscriptions could not be exported: {0}</value></data>
+  <data name="NotificationRssDetailTitle" xml:space="preserve"><value>New RSS article</value></data>
+  <data name="NotificationRssDetailBody" xml:space="preserve"><value>A new article is ready to open.</value></data>
+  <data name="NotificationPodcastDetailTitle" xml:space="preserve"><value>New podcast episode</value></data>
+  <data name="NotificationPodcastDetailBody" xml:space="preserve"><value>A new episode is ready to play.</value></data>
+  <data name="NotificationRssSummaryTitle" xml:space="preserve"><value>New RSS articles</value></data>
+  <data name="NotificationRssSummaryBody" xml:space="preserve"><value>New articles in total: {0}.</value></data>
+  <data name="NotificationPodcastSummaryTitle" xml:space="preserve"><value>New podcast episodes</value></data>
+  <data name="NotificationPodcastSummaryBody" xml:space="preserve"><value>New episodes in total: {0}.</value></data>
+  <data name="NotificationEpisodeUnavailable" xml:space="preserve"><value>This episode is no longer available in the podcast feed.</value></data>
+  <data name="NotificationsEnabled" xml:space="preserve"><value>System notifications are enabled. Automatic checks follow separate RSS and podcast intervals; checking after closing can be enabled separately.</value></data>
+  <data name="NotificationsDisabled" xml:space="preserve"><value>System notifications are disabled in Windows or unavailable to ARSS. Automatic checks do not download feeds until notifications are enabled.</value></data>
+  <data name="NotificationsUnsupported" xml:space="preserve"><value>This version of Windows does not support ARSS system notifications. Automatic checks therefore do not download feeds.</value></data>
+  <data name="NotificationSettingsButton.Content" xml:space="preserve"><value>Open Windows notification settings</value></data>
+  <data name="NotificationSettingsButton.AutomationProperties.Name" xml:space="preserve"><value>Open Windows notification settings</value></data>
+  <data name="MonitoringRefreshFailed" xml:space="preserve"><value>The interval was saved, but automatic checks could not be restarted. The saved setting will be used the next time ARSS starts.</value></data>
+  <data name="NotificationUnavailableTitle" xml:space="preserve"><value>The notification is no longer available</value></data>
+  <data name="NotificationUnavailableBody" xml:space="preserve"><value>The item from this notification could not be resolved safely. Open the relevant feed and refresh it.</value></data>
+  <data name="NotificationRssOpenFailedTitle" xml:space="preserve"><value>The article could not be opened</value></data>
+  <data name="NotificationRssOpenFailedBody" xml:space="preserve"><value>The default web browser did not open the article from this notification. Open it from the RSS channel in ARSS.</value></data>
+  <data name="MonitoringStartFailedTitle" xml:space="preserve"><value>Automatic checking could not start</value></data>
+  <data name="MonitoringStartFailedBody" xml:space="preserve"><value>Automatic checks could not be started. Your saved intervals remain unchanged; try starting ARSS again.</value></data>
+  <data name="BackgroundStatusDisabled" xml:space="preserve"><value>Checks after closing ARSS are off. Automatic checks run only while the reader is open.</value></data>
+  <data name="BackgroundStatusInstalledOnly" xml:space="preserve"><value>Checks after closing ARSS are available only in the installed application, not a development build.</value></data>
+  <data name="BackgroundStatusEnabled" xml:space="preserve"><value>Checks after closing ARSS are enabled for feeds with an automatic interval. Windows must be awake, connected to the Internet, and you must be signed in. Windows may delay checks.</value></data>
+  <data name="BackgroundStatusManual" xml:space="preserve"><value>Both feed types use manual checking. No background tasks are scheduled.</value></data>
+  <data name="BackgroundStatusFailed" xml:space="preserve"><value>Background task registration could not be updated. Check your intervals and try again. ARSS has not changed Windows security settings.</value></data>
+  <data name="FeedParityFilter.Header" xml:space="preserve"><value>Filter channels</value></data>
+  <data name="FeedParityFilter.AutomationProperties.Name" xml:space="preserve"><value>Filter channels by name or address</value></data>
+  <data name="FeedParitySetDefault.Content" xml:space="preserve"><value>Set as default RSS channel</value></data>
+  <data name="FeedParityOpenDefault.Content" xml:space="preserve"><value>Open default RSS channel</value></data>
+  <data name="FeedParityCopyUrl.Content" xml:space="preserve"><value>Copy feed address</value></data>
+  <data name="FeedParityOpenUrl.Content" xml:space="preserve"><value>Open feed address</value></data>
+  <data name="FeedParitySetDefaultLabel" xml:space="preserve"><value>Set as default RSS channel</value></data>
+  <data name="FeedParityCopyUrlLabel" xml:space="preserve"><value>Copy feed address</value></data>
+  <data name="FeedParityOpenUrlLabel" xml:space="preserve"><value>Open feed address</value></data>
+  <data name="FeedParityDefaultMarker" xml:space="preserve"><value>default RSS channel</value></data>
+  <data name="FeedParityDefaultSet" xml:space="preserve"><value>Default RSS channel: {0}</value></data>
+  <data name="FeedParityNoDefault" xml:space="preserve"><value>No default RSS channel is set. Select a channel and choose Set as default RSS channel.</value></data>
+  <data name="FeedParityUrlCopied" xml:space="preserve"><value>Feed address copied.</value></data>
+  <data name="FeedParityCopyFailed" xml:space="preserve"><value>The address could not be copied.</value></data>
+  <data name="PlayerParitySeekBack.Content" xml:space="preserve"><value>Back 15 seconds</value></data>
+  <data name="PlayerParitySeekForward.Content" xml:space="preserve"><value>Forward 30 seconds</value></data>
+  <data name="PlayerParityRate.Header" xml:space="preserve"><value>Playback speed</value></data>
+  <data name="PlayerParityRate.AutomationProperties.Name" xml:space="preserve"><value>Podcast playback speed</value></data>
+  <data name="PlayerParityRateFailed" xml:space="preserve"><value>This episode does not support the selected playback speed.</value></data>
+  <data name="PlayerParitySeekUnavailable" xml:space="preserve"><value>Seeking is not available for this episode.</value></data>
+  <data name="PlayerParitySeekFailed" xml:space="preserve"><value>The playback position could not be changed.</value></data>
+  <data name="GuideParityStationSearch.Header" xml:space="preserve"><value>Search stations</value></data>
+  <data name="GuideParityStationSearch.PlaceholderText" xml:space="preserve"><value>Station name or part of a name</value></data>
+  <data name="GuideParityStationSearch.AutomationProperties.Name" xml:space="preserve"><value>Search television or radio stations</value></data>
+  <data name="GuideParityStationCount" xml:space="preserve"><value>Matching stations: {0}</value></data>
+  <data name="GuideParityNoStations" xml:space="preserve"><value>No stations match your search. Change or clear the search text.</value></data>
+  <data name="GuideParityNoPrograms" xml:space="preserve"><value>No programmes are available for {0} on {1}.</value></data>
+  <data name="GuideParityNow" xml:space="preserve"><value>On air now</value></data>
+  <data name="GuideParityAdYes" xml:space="preserve"><value>Audio description is available</value></data>
+  <data name="GuideParityAdNo" xml:space="preserve"><value>No audio description</value></data>
+  <data name="GuideParityAdUnknown" xml:space="preserve"><value>Audio description availability is unknown</value></data>
+  <data name="FeedParityPodcastFilter.Header" xml:space="preserve"><value>Filter podcasts</value></data>
+  <data name="FeedParityPodcastFilter.AutomationProperties.Name" xml:space="preserve"><value>Filter podcasts by name or address</value></data>
+  <data name="PreferencesLanguage.Header" xml:space="preserve"><value>Application language</value></data>
+  <data name="PreferencesLanguage.AutomationProperties.Name" xml:space="preserve"><value>Application language</value></data>
+  <data name="PreferencesLanguage_system" xml:space="preserve"><value>Follow Windows</value></data>
+  <data name="PreferencesLanguage_cs" xml:space="preserve"><value>Čeština</value></data>
+  <data name="PreferencesLanguage_en" xml:space="preserve"><value>English</value></data>
+  <data name="PreferencesLanguageRestart" xml:space="preserve"><value>Language saved. Close and reopen ARSS to apply the new language.</value></data>
+  <data name="PreferencesFilterBeforeList.Content" xml:space="preserve"><value>Search filter before the list</value></data>
+  <data name="PreferencesBackgroundChecks.Content" xml:space="preserve"><value>Check for new items after closing ARSS</value></data>
+  <data name="PreferencesBackgroundInfo.Text" xml:space="preserve"><value>Optionally creates Windows tasks for your account, using the separate RSS and podcast intervals below. The computer must be on and you must be signed in; sleep and shutdown cannot be bypassed. A manual interval disables the corresponding task.</value></data>
+  <data name="PreferencesArticleDates.Content" xml:space="preserve"><value>Show RSS article dates</value></data>
+  <data name="PreferencesEpisodeDates.Content" xml:space="preserve"><value>Show podcast episode dates</value></data>
+  <data name="PreferencesRssSound.Header" xml:space="preserve"><value>RSS notification sound</value></data>
+  <data name="PreferencesRssSound.AutomationProperties.Name" xml:space="preserve"><value>RSS notification sound</value></data>
+  <data name="PreferencesPodcastSound.Header" xml:space="preserve"><value>Podcast notification sound</value></data>
+  <data name="PreferencesPodcastSound.AutomationProperties.Name" xml:space="preserve"><value>Podcast notification sound</value></data>
+  <data name="PreferencesSound_system" xml:space="preserve"><value>Windows default notification</value></data>
+  <data name="PreferencesSound_silent" xml:space="preserve"><value>Silent</value></data>
+  <data name="PreferencesSound_im" xml:space="preserve"><value>Windows – instant message</value></data>
+  <data name="PreferencesSound_mail" xml:space="preserve"><value>Windows – mail</value></data>
+  <data name="PreferencesSound_reminder" xml:space="preserve"><value>Windows – reminder</value></data>
+  <data name="PreferencesSound_sms" xml:space="preserve"><value>Windows – SMS</value></data>
+  <data name="PreferencesRssSoundPreview.Content" xml:space="preserve"><value>Test RSS notification</value></data>
+  <data name="PreferencesPodcastSoundPreview.Content" xml:space="preserve"><value>Test podcast notification</value></data>
+  <data name="PreferencesSoundPreviewTitle" xml:space="preserve"><value>ARSS – notification test</value></data>
+  <data name="PreferencesSoundPreviewBody" xml:space="preserve"><value>A preview of the selected notification sound. Windows sound settings and Do not disturb take priority.</value></data>
+  <data name="PreferencesSoundPreviewSent" xml:space="preserve"><value>Test notification sent. Its sound follows Windows settings, including Do not disturb.</value></data>
+  <data name="PreferencesSoundPreviewUnavailable" xml:space="preserve"><value>Test notifications are unavailable. Check Windows notification permissions.</value></data>
+  <data name="GuideDetailButton.Content" xml:space="preserve"><value>Programme details</value></data>
+  <data name="GuideProgramList.AutomationProperties.HelpText" xml:space="preserve"><value>Enter opens details of the selected programme. Arrow keys only select a programme.</value></data>
+  <data name="GuideDetailStation" xml:space="preserve"><value>Station: {0}</value></data>
+  <data name="GuideDetailStart" xml:space="preserve"><value>Starts: {0}</value></data>
+  <data name="GuideDetailEnd" xml:space="preserve"><value>Ends: {0}</value></data>
+  <data name="GuideDetailEndUnknown" xml:space="preserve"><value>The end time is unknown.</value></data>
+  <data name="GuideDetailTimeZone" xml:space="preserve"><value>Times use the Prague time zone.</value></data>
+  <data name="GuideDetailInformation" xml:space="preserve"><value>Programme information</value></data>
+  <data name="GuideDetailOpenProgram" xml:space="preserve"><value>Open programme page</value></data>
+  <data name="GuideDetailOpenArchive" xml:space="preserve"><value>Open programme archive</value></data>
+  <data name="GuideDetailBack" xml:space="preserve"><value>Back to programme guide</value></data>
+  <data name="GuideDetailFailed" xml:space="preserve"><value>Programme details could not be opened. Please try again.</value></data>
+  <data name="VoiceBackgroundCheck.Content" xml:space="preserve"><value>Run voice checks after closing ARSS</value></data>
+  <data name="VoiceBackgroundStatusDisabled" xml:space="preserve"><value>Voice checks after closing ARSS are off.</value></data>
+  <data name="VoiceBackgroundStatusInstalledOnly" xml:space="preserve"><value>Use the installed app to enable voice checks after closing.</value></data>
+  <data name="VoiceBackgroundStatusEnabled" xml:space="preserve"><value>Independent voice checks after closing ARSS are enabled.</value></data>
+  <data name="VoiceBackgroundStatusManual" xml:space="preserve"><value>Select an RSS or podcast voice check interval.</value></data>
+  <data name="VoiceBackgroundStatusFailed" xml:space="preserve"><value>Voice check registration failed. Try saving the settings again.</value></data>
+  <data name="VoiceSettingsInfo.Text" xml:space="preserve"><value>Voice checks have their own intervals and do not need regular notifications. The first fetch after enabling is silent. Later only the source name and new title are spoken; nothing opens. Speech is deferred on a locked desktop, during a presentation or a full-screen app. Windows Do Not Disturb may not silence this independent speech.</value></data>
+  <data name="VoiceDefaultEngine" xml:space="preserve"><value>Default Windows system voice: {0}.</value></data>
+  <data name="VoiceUnavailable" xml:space="preserve"><value>Speech is currently unavailable. Check the Windows system voice and audio; unlock the desktop and leave presentation or full-screen mode.</value></data>
+  <data name="VoiceDisabled" xml:space="preserve"><value>Off</value></data>
+  <data name="RssVoiceIntervalCombo.Header" xml:space="preserve"><value>Independent RSS voice check</value></data>
+  <data name="RssVoiceIntervalCombo.AutomationProperties.Name" xml:space="preserve"><value>RSS voice check interval</value></data>
+  <data name="PodcastVoiceIntervalCombo.Header" xml:space="preserve"><value>Independent podcast voice check</value></data>
+  <data name="PodcastVoiceIntervalCombo.AutomationProperties.Name" xml:space="preserve"><value>Podcast voice check interval</value></data>
+  <data name="RssVoicePreviewButton.Content" xml:space="preserve"><value>Preview RSS voice alert</value></data>
+  <data name="PodcastVoicePreviewButton.Content" xml:space="preserve"><value>Preview podcast voice alert</value></data>
+  <data name="StopVoiceButton.Content" xml:space="preserve"><value>Stop voice preview</value></data>
+  <data name="VoiceExamplePodcast" xml:space="preserve"><value>Example podcast</value></data>
+  <data name="VoiceExampleArticle" xml:space="preserve"><value>This is an example of a new article.</value></data>
+  <data name="VoiceExampleEpisode" xml:space="preserve"><value>This is an example of a new episode.</value></data>
+  <data name="VoiceSettingsSaved" xml:space="preserve"><value>Independent voice check settings saved.</value></data>
+  <data name="VoicePreviewCompleted" xml:space="preserve"><value>Voice preview completed.</value></data>
+  <data name="VoicePreviewStopped" xml:space="preserve"><value>Voice preview stopped.</value></data>
 </root>

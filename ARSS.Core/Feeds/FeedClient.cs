@@ -30,7 +30,7 @@ public sealed class FeedClient : IDisposable
     {
         ArgumentNullException.ThrowIfNull(url);
         Exception? firstError = null;
-        foreach (var userAgent in new[] { "ARSS-Windows/1.0", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) ARSS/1.0" })
+        foreach (var userAgent in new[] { "ARSS-Windows/1.7", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) ARSS/1.7" })
         {
             try
             {

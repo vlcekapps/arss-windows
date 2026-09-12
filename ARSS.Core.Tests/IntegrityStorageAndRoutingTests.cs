@@ -1,3 +1,4 @@
+using System.Text.Json.Nodes;
 using ARSS.Core.Feeds;
 using ARSS.Core.Guide;
 using ARSS.Core.Infrastructure;
@@ -63,6 +64,22 @@ public sealed class IntegrityStorageAndRoutingTests
             File.WriteAllText(lockPath, text);
 
             Assert.Throws<InvalidDataException>(() => ContractCatalog.Load(directory));
+        }
+        finally
+        {
+            Directory.Delete(directory, recursive: true);
+        }
+    }
+
+    [Fact]
+    public void InvalidGuideSourceEndpointIsRejectedWithoutIntegrityVerification()
+    {
+        var directory = CopyContractToTemporaryDirectory();
+        try
+        {
+            ConfigureGuideSource(directory, "centrum.channels", baseUrl: "http://insecure.example/channels");
+
+            Assert.Throws<InvalidDataException>(() => ContractCatalog.Load(directory, verifyIntegrity: false));
         }
         finally
         {
@@ -155,6 +172,67 @@ public sealed class IntegrityStorageAndRoutingTests
             request => Assert.Contains("/tv-program/22.07.2026/", request.AbsolutePath, StringComparison.Ordinal));
     }
 
+    [Fact]
+    public async Task RepositoryUsesGuideSourceUrlAndPriorityFromContract()
+    {
+        var directory = CopyContractToTemporaryDirectory();
+        try
+        {
+            ConfigureGuideSource(
+                directory,
+                "ct.web-schedule",
+                baseUrl: "https://configured.example/contract-tv",
+                priority: 0);
+            ConfigureGuideSource(
+                directory,
+                "ct.schedule",
+                baseUrl: "https://configured.example/contract-xml",
+                priority: 100);
+            var catalog = ContractCatalog.Load(directory, verifyIntegrity: false);
+            var source = new ContractPriorityFixtureGuideSource();
+            using var repository = new GuideRepository(catalog, source);
+            var station = Assert.IsType<GuideStation>(catalog.Find("tv.ct1"));
+
+            var result = await repository.LoadProgramAsync(station, new DateOnly(2026, 7, 22));
+
+            Assert.Equal(3, result.Count);
+            var request = Assert.Single(source.Requests);
+            Assert.Equal("https://configured.example/contract-tv/22.07.2026/", request.Url.AbsoluteUri);
+            Assert.Equal("text/html", request.Accept);
+        }
+        finally
+        {
+            Directory.Delete(directory, recursive: true);
+        }
+    }
+
+    [Fact]
+    public async Task RepositoryUsesGuideDiscoveryUrlFromContract()
+    {
+        var directory = CopyContractToTemporaryDirectory();
+        try
+        {
+            ConfigureGuideSource(
+                directory,
+                "centrum.channels",
+                baseUrl: "https://configured.example/discovery/channels");
+            var catalog = ContractCatalog.Load(directory, verifyIntegrity: false);
+            var source = new ContractDiscoveryFixtureGuideSource();
+            using var repository = new GuideRepository(catalog, source);
+
+            var result = await repository.RefreshStationsAsync(GuideMedium.Television);
+
+            Assert.NotEmpty(result);
+            var request = Assert.Single(source.Requests);
+            Assert.Equal("https://configured.example/discovery/channels", request.Url.AbsoluteUri);
+            Assert.Equal("application/json", request.Accept);
+        }
+        finally
+        {
+            Directory.Delete(directory, recursive: true);
+        }
+    }
+
     private sealed class CtXmlFixtureGuideSource : IGuideDataSource
     {
         public List<Uri> Requests { get; } = [];
@@ -182,6 +260,61 @@ public sealed class IntegrityStorageAndRoutingTests
             Assert.Equal("text/html", accept);
             return Task.FromResult(ContractTestData.Fixture("guide", "ct_web_program.html"));
         }
+    }
+
+    private sealed class ContractPriorityFixtureGuideSource : IGuideDataSource
+    {
+        public List<(Uri Url, string Accept)> Requests { get; } = [];
+
+        public Task<byte[]> GetAsync(Uri url, string accept, CancellationToken cancellationToken = default)
+        {
+            Requests.Add((url, accept));
+            if (accept != "text/html")
+            {
+                throw new HttpRequestException("Only the configured high-priority web fixture is available.");
+            }
+
+            return Task.FromResult(ContractTestData.Fixture("guide", "ct_web_program.html"));
+        }
+    }
+
+    private sealed class ContractDiscoveryFixtureGuideSource : IGuideDataSource
+    {
+        public List<(Uri Url, string Accept)> Requests { get; } = [];
+
+        public Task<byte[]> GetAsync(Uri url, string accept, CancellationToken cancellationToken = default)
+        {
+            Requests.Add((url, accept));
+            return Task.FromResult(ContractTestData.Fixture("guide", "centrum_channels.json"));
+        }
+    }
+
+    private static void ConfigureGuideSource(
+        string directory,
+        string id,
+        string? baseUrl = null,
+        int? priority = null)
+    {
+        var path = Path.Combine(directory, "catalogs", "guide_sources.json");
+        var document = JsonNode.Parse(File.ReadAllText(path))?.AsObject()
+            ?? throw new InvalidDataException("The guide source fixture is not a JSON object.");
+        var sources = document["sources"]?.AsArray()
+            ?? throw new InvalidDataException("The guide source fixture has no sources array.");
+        var source = sources
+            .Select(item => item?.AsObject())
+            .SingleOrDefault(item => item?["id"]?.GetValue<string>() == id)
+            ?? throw new InvalidDataException($"Guide source fixture not found: {id}");
+        if (baseUrl is not null)
+        {
+            source["baseUrl"] = baseUrl;
+        }
+
+        if (priority is not null)
+        {
+            source["priority"] = priority.Value;
+        }
+
+        File.WriteAllText(path, document.ToJsonString());
     }
 
     private static string CopyContractToTemporaryDirectory()

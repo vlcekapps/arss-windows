@@ -57,7 +57,7 @@ function Get-PeMachine {
 }
 
 $expectedMachine = $machineTypes[$ExpectedPlatform]
-foreach ($binaryName in @("ARSS.exe", "coreclr.dll")) {
+foreach ($binaryName in @("ARSS.exe", "coreclr.dll", "Microsoft.UI.Xaml.dll", "Microsoft.WindowsAppRuntime.dll", "Microsoft.WindowsAppRuntime.Insights.Resource.dll")) {
     $binaryPath = Join-Path $publishRoot $binaryName
     if (-not (Test-Path -LiteralPath $binaryPath -PathType Leaf)) {
         throw "Release publish is missing $binaryName."
@@ -67,6 +67,26 @@ foreach ($binaryName in @("ARSS.exe", "coreclr.dll")) {
     if ($actualMachine -ne $expectedMachine) {
         throw ("Expected {0} Machine=0x{1:X4}, got 0x{2:X4}." -f $binaryName, $expectedMachine, $actualMachine)
     }
+}
+
+foreach ($requiredContent in @("ARSS.dll", "ARSS.runtimeconfig.json", "ARSS.pri", "Assets\AppIcon.ico", "LICENSE.txt", "Contract\Contract.lock.json")) {
+    if (-not (Test-Path -LiteralPath (Join-Path $publishRoot $requiredContent) -PathType Leaf)) {
+        throw "Release publish is missing $requiredContent."
+    }
+}
+
+$runtimeConfig = Get-Content -LiteralPath (Join-Path $publishRoot "ARSS.runtimeconfig.json") -Raw | ConvertFrom-Json
+if ($runtimeConfig.runtimeOptions.PSObject.Properties.Name -contains "framework" -or
+    $runtimeConfig.runtimeOptions.PSObject.Properties.Name -contains "frameworks") {
+    throw "Release publish still requires a separately installed .NET runtime."
+}
+
+$sensitiveFiles = @(Get-ChildItem -LiteralPath $publishRoot -Recurse -File | Where-Object {
+    $_.Extension -in @(".pfx", ".p12", ".pem", ".key", ".snk", ".user", ".binlog") -or
+    $_.Name -in @("secrets.json", "local.settings.json", ".env") -or $_.Name.StartsWith(".env.")
+})
+if ($sensitiveFiles.Count -ne 0) {
+    throw "Release publish contains credentials, signing material, or local build configuration."
 }
 
 $privateRoots = @($repoRoot)
@@ -91,4 +111,4 @@ foreach ($file in Get-ChildItem -LiteralPath $publishRoot -Recurse -File) {
     }
 }
 
-Write-Host ("Verified {0}: no PDB/private paths; ARSS.exe and coreclr.dll Machine=0x{1:X4}" -f $ExpectedPlatform, $expectedMachine)
+Write-Host ("Verified {0}: self-contained payload, required content, no credentials/PDB/private paths; native binaries Machine=0x{1:X4}" -f $ExpectedPlatform, $expectedMachine)

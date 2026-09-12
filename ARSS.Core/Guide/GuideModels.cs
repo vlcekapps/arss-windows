@@ -6,6 +6,28 @@ public enum GuideMedium
     Radio,
 }
 
+public enum GuideSourceRole
+{
+    Discovery,
+    Schedule,
+}
+
+public enum GuideSourceFormat
+{
+    Json,
+    Xml,
+    Html,
+}
+
+public sealed record GuideSource(
+    string Id,
+    GuideMedium Medium,
+    GuideSourceRole Role,
+    Uri BaseUrl,
+    GuideSourceFormat Format,
+    int Priority,
+    bool Enabled);
+
 public sealed record GuideProvider(
     string? Id = null,
     string? Name = null,

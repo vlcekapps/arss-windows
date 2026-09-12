@@ -1,0 +1,183 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!--
+    The component-only self-contained payload in Windows App SDK 2.4 omits
+    this aggregate runtime resource. AppNotificationManager.Register still
+    requires it to determine whether the process is self-contained.
+    Keep the resource aligned with the restored Runtime NuGet package, without
+    depending on an SDK installation or the WindowsApps directory of this PC.
+    Upstream: https://github.com/microsoft/WindowsAppSDK/pull/6725
+  -->
+  <UsingTask TaskName="ArssExtractWindowsAppRuntimeResource"
+             TaskFactory="RoslynCodeTaskFactory"
+             AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <RuntimePackageDirectory ParameterType="System.String" Required="true" />
+      <NativeArchitecture ParameterType="System.String" Required="true" />
+      <ProjectDirectory ParameterType="System.String" Required="true" />
+      <DestinationDirectory ParameterType="System.String" Required="true" />
+      <ResourceFile ParameterType="System.String" Output="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System" />
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.IO.Compression" />
+      <Using Namespace="System.Linq" />
+      <Using Namespace="System.Text.RegularExpressions" />
+      <Using Namespace="System.Xml" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+const string resourceName = "Microsoft.WindowsAppRuntime.Insights.Resource.dll";
+try
+{
+    var architecture = NativeArchitecture.ToLowerInvariant();
+    if (architecture != "x86" && architecture != "x64" && architecture != "arm64")
+    {
+        throw new InvalidDataException("Unsupported Windows App Runtime resource architecture.");
+    }
+
+    var packageRoot = Path.GetFullPath(RuntimePackageDirectory);
+    var metadataPath = Path.Combine(packageRoot, "WindowsAppSDK-VersionInfo.xml");
+    var metadata = new XmlDocument { XmlResolver = null };
+    var readerSettings = new XmlReaderSettings
+    {
+        DtdProcessing = DtdProcessing.Prohibit,
+        XmlResolver = null,
+        MaxCharactersInDocument = 1024 * 1024,
+    };
+    using (var reader = XmlReader.Create(metadataPath, readerSettings))
+    {
+        metadata.Load(reader);
+    }
+
+    var familyNode = metadata.SelectSingleNode(
+        "/WindowsAppSDK/Runtime/Packages/Framework/PackageFamilyName");
+    var family = familyNode == null ? string.Empty : familyNode.InnerText.Trim();
+    var separator = family.LastIndexOf('_');
+    if (separator <= 0 || separator == family.Length - 1)
+    {
+        throw new InvalidDataException("The restored Windows App Runtime has no valid framework package family.");
+    }
+
+    var packageName = family.Substring(0, separator);
+    if (!Regex.IsMatch(packageName, @"\AMicrosoft\.WindowsAppRuntime\.[A-Za-z0-9.-]+\z") ||
+        !Regex.IsMatch(family.Substring(separator + 1), @"\A[A-Za-z0-9]+\z"))
+    {
+        throw new InvalidDataException("The Windows App Runtime framework package name is unsafe.");
+    }
+
+    var archivePath = Path.Combine(packageRoot, "tools", "MSIX", "win10-" + architecture,
+        packageName + ".msix");
+    var destinationRoot = Path.GetFullPath(DestinationDirectory);
+    var objectRoot = Path.GetFullPath(Path.Combine(ProjectDirectory, "obj"))
+        .TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
+    if (!destinationRoot.StartsWith(objectRoot, StringComparison.OrdinalIgnoreCase))
+    {
+        throw new InvalidDataException("Generated Windows App Runtime resources must stay inside the project's obj directory.");
+    }
+
+    byte[] payload;
+    using (var archiveStream = File.OpenRead(archivePath))
+    using (var archive = new ZipArchive(archiveStream, ZipArchiveMode.Read))
+    {
+        // Never extract paths from the archive. Only this exact, root-level entry
+        // can contribute bytes to our fixed destination filename.
+        var entries = archive.Entries.Where(entry => entry.FullName == resourceName).ToArray();
+        if (entries.Length != 1 || entries[0].Length <= 0 || entries[0].Length > 4 * 1024 * 1024)
+        {
+            throw new InvalidDataException("The Windows App Runtime framework must contain exactly one bounded Insights resource DLL.");
+        }
+
+        using (var input = entries[0].Open())
+        using (var output = new MemoryStream((int)entries[0].Length))
+        {
+            input.CopyTo(output);
+            payload = output.ToArray();
+        }
+        if (payload.LongLength != entries[0].Length)
+        {
+            throw new InvalidDataException("The Windows App Runtime resource DLL has an unexpected size.");
+        }
+    }
+
+    using (var image = new MemoryStream(payload, false))
+    using (var binary = new BinaryReader(image))
+    {
+        if (image.Length < 64 || binary.ReadUInt16() != 0x5a4d)
+        {
+            throw new InvalidDataException("The Windows App Runtime resource is not a PE image.");
+        }
+        image.Position = 0x3c;
+        var peOffset = binary.ReadInt32();
+        if (peOffset < 64 || peOffset > image.Length - 6)
+        {
+            throw new InvalidDataException("The Windows App Runtime resource has an invalid PE header.");
+        }
+        image.Position = peOffset;
+        var expectedMachine = architecture == "x86" ? 0x014c : architecture == "x64" ? 0x8664 : 0xaa64;
+        if (binary.ReadUInt32() != 0x00004550 || binary.ReadUInt16() != expectedMachine)
+        {
+            throw new InvalidDataException("The Windows App Runtime resource architecture does not match the application.");
+        }
+    }
+
+    ResourceFile = Path.Combine(destinationRoot, resourceName);
+    // The target still declares its output item on every build. Only the write
+    // is incremental, so --no-build publish cannot lose the resource item.
+    if (!File.Exists(ResourceFile) || !File.ReadAllBytes(ResourceFile).SequenceEqual(payload))
+    {
+        Directory.CreateDirectory(destinationRoot);
+        var temporaryPath = Path.Combine(destinationRoot, Guid.NewGuid().ToString("N") + ".tmp");
+        try
+        {
+            File.WriteAllBytes(temporaryPath, payload);
+            if (File.Exists(ResourceFile))
+            {
+                File.Replace(temporaryPath, ResourceFile, null);
+            }
+            else
+            {
+                File.Move(temporaryPath, ResourceFile);
+            }
+        }
+        finally
+        {
+            if (File.Exists(temporaryPath))
+            {
+                File.Delete(temporaryPath);
+            }
+        }
+    }
+    Log.LogMessage(Microsoft.Build.Framework.MessageImportance.Low,
+        "ARSS Windows App Runtime resource prepared for {0}.", architecture);
+}
+catch (Exception error)
+{
+    Log.LogError("Cannot prepare the Windows App Runtime notification resource: {0}", error.Message);
+    return false;
+}
+      ]]></Code>
+    </Task>
+  </UsingTask>
+
+  <Target Name="AddArssWindowsAppRuntimeResource"
+          BeforeTargets="AssignTargetPaths;GetCopyToOutputDirectoryItems;ComputeFilesToPublish"
+          DependsOnTargets="GetWindowsAppSDKNativePlatform"
+          Condition="'$(WindowsAppSDKSelfContained)' == 'true' and '$(DesignTimeBuild)' != 'true'">
+    <Error Condition="'$(MicrosoftWindowsAppSDKPackageDir)' == ''"
+           Text="ARSS needs the restored Microsoft.WindowsAppSDK.Runtime package to supply its notification resource." />
+    <ArssExtractWindowsAppRuntimeResource
+        RuntimePackageDirectory="$(MicrosoftWindowsAppSDKPackageDir)"
+        NativeArchitecture="$(NativePlatform)"
+        ProjectDirectory="$(MSBuildProjectDirectory)"
+        DestinationDirectory="$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '$(IntermediateOutputPath)', 'ARSSRuntimeResources'))">
+      <Output TaskParameter="ResourceFile" PropertyName="_ArssWindowsAppRuntimeResource" />
+    </ArssExtractWindowsAppRuntimeResource>
+    <ItemGroup>
+      <None Include="$(_ArssWindowsAppRuntimeResource)"
+            Link="Microsoft.WindowsAppRuntime.Insights.Resource.dll"
+            TargetPath="Microsoft.WindowsAppRuntime.Insights.Resource.dll"
+            CopyToOutputDirectory="PreserveNewest"
+            CopyToPublishDirectory="PreserveNewest" />
+      <FileWrites Include="$(_ArssWindowsAppRuntimeResource)" />
+    </ItemGroup>
+  </Target>
+</Project>

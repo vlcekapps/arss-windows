@@ -33,6 +33,7 @@ project.lock.json
 AppPackages/
 BundleArtifacts/
 *.msix
+*.msixbundle
 *.msixupload
 *.appx
 *.appxbundle
@@ -52,9 +53,16 @@ PublishScripts/
 *.pem
 *.key
 *.snk
+*.cer
+*.crt
 signing/
 secrets.json
 local.settings.json
+
+# Licensed media must not be vendored into this Windows port
+*.wav
+*.mp3
+*.ogg
 
 # Code analysis and tooling
 _ReSharper*/

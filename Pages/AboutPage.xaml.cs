@@ -18,7 +18,7 @@ public sealed partial class AboutPage : Page
 
     private void Page_Loaded(object sender, RoutedEventArgs e)
     {
-        var version = Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "1.0.0";
+        var version = Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "unknown";
         VersionText.Text = Strings.Format("ApplicationVersion", version);
         ContractText.Text = Strings.Format("ContractVersion", AppServices.Current.Catalog.Version);
     }

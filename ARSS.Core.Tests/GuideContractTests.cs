@@ -26,6 +26,38 @@ public sealed class GuideContractTests
     }
 
     [Fact]
+    public void GuideSourceCatalogIsLoadedWithoutLosingContractFields()
+    {
+        using var document = JsonDocument.Parse(File.ReadAllBytes(
+            Path.Combine(ContractTestData.Root, "catalogs", "guide_sources.json")));
+        var expected = document.RootElement.GetProperty("sources").EnumerateArray().ToArray();
+
+        Assert.Equal(expected.Length, _catalog.GuideSources.Count);
+        Assert.Equal(8, _catalog.GuideSources.Count);
+        for (var index = 0; index < expected.Length; index++)
+        {
+            var item = expected[index];
+            var source = _catalog.GuideSources[index];
+            Assert.Equal(item.GetProperty("id").GetString(), source.Id);
+            Assert.Equal(
+                item.GetProperty("medium").GetString(),
+                source.Medium == GuideMedium.Television ? "television" : "radio");
+            Assert.Equal(
+                item.GetProperty("role").GetString(),
+                source.Role == GuideSourceRole.Discovery ? "discovery" : "schedule");
+            Assert.Equal(
+                new Uri(item.GetProperty("baseUrl").GetString()!, UriKind.Absolute).AbsoluteUri,
+                source.BaseUrl.AbsoluteUri);
+            Assert.Equal(
+                item.GetProperty("format").GetString(),
+                source.Format.ToString().ToLowerInvariant());
+            Assert.Equal(item.GetProperty("priority").GetInt32(), source.Priority);
+            Assert.Equal(item.GetProperty("enabled").GetBoolean(), source.Enabled);
+            Assert.Same(source, _catalog.FindGuideSource(source.Id));
+        }
+    }
+
+    [Fact]
     public void ProviderStationFixturesMatchGoldens()
     {
         AssertStations(
